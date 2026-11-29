@@ -1,0 +1,86 @@
+ATIVIDADE 06 - INVERSÃO MATRICIAL POR DECOMPOSIÇÃO LU
+Flexibilidade de uma estrutura de molas
+
+PARTE 1 - SISTEMA COM 2 GRAUS DE LIBERDADE (k0 = 1000, k1 = 500, k2 = 1000 N/m)
+
+Matriz de rigidez K [N/m]:
+[   1500.0    -500.0]
+[   -500.0    1500.0]
+
+Matriz de flexibilidade C = K^-1 por decomposição LU [m/N]:
+[  7.5000e-04   2.5000e-04]
+[  2.5000e-04   7.5000e-04]
+
+Matriz C analítica (1/det * [[k1+k2, k1], [k1, k0+k1]]) [m/N]:
+[  7.5000e-04   2.5000e-04]
+[  2.5000e-04   7.5000e-04]
+
+Diferença entre LU e analítica: 0.00e+00
+Erro de K*C em relação à identidade: 0.00e+00
+Simetria: C12 = 2.5000e-04 | C21 = 2.5000e-04
+
+PARTE 2 - SISTEMA COM 5 GRAUS DE LIBERDADE
+
+Matriz de rigidez K [N/m]:
+[   2000.0    -800.0       0.0       0.0       0.0]
+[   -800.0    2300.0   -1500.0       0.0       0.0]
+[      0.0   -1500.0    2500.0   -1000.0       0.0]
+[      0.0       0.0   -1000.0    2800.0   -1800.0]
+[      0.0       0.0       0.0   -1800.0    2700.0]
+
+Matriz L (triangular inferior, diagonal 1):
+[   1.0000    0.0000    0.0000    0.0000    0.0000]
+[  -0.4000    1.0000    0.0000    0.0000    0.0000]
+[   0.0000   -0.7576    1.0000    0.0000    0.0000]
+[   0.0000    0.0000   -0.7333    1.0000    0.0000]
+[   0.0000    0.0000    0.0000   -0.8710    1.0000]
+
+Matriz U (triangular superior):
+[   2000.0    -800.0       0.0       0.0       0.0]
+[      0.0    1980.0   -1500.0       0.0       0.0]
+[      0.0       0.0    1363.6   -1000.0       0.0]
+[      0.0       0.0       0.0    2066.7   -1800.0]
+[      0.0       0.0       0.0       0.0    1132.3]
+
+Verificação da decomposição: erro máximo de L*U em relação a K = 0.00e+00
+
+Matriz de flexibilidade C = K^-1 [m/N]:
+[ 7.0513e-04  5.1282e-04  4.1026e-04  2.5641e-04  1.7094e-04]
+[ 5.1282e-04  1.2821e-03  1.0256e-03  6.4103e-04  4.2735e-04]
+[ 4.1026e-04  1.0256e-03  1.3538e-03  8.4615e-04  5.6410e-04]
+[ 2.5641e-04  6.4103e-04  8.4615e-04  1.1538e-03  7.6923e-04]
+[ 1.7094e-04  4.2735e-04  5.6410e-04  7.6923e-04  8.8319e-04]
+
+VERIFICAÇÕES
+Erro máximo de K*C em relação à identidade: 6.66e-16
+Erro máximo de simetria de C: 1.08e-19
+
+DESLOCAMENTOS u = C*F PARA F = [0, 100, 0, -50, 25] N
+u1 =   0.042735 m (  42.735 mm)
+u2 =   0.106838 m ( 106.838 mm)
+u3 =   0.074359 m (  74.359 mm)
+u4 =   0.025641 m (  25.641 mm)
+u5 =   0.026353 m (  26.353 mm)
+Verificação: erro máximo de K*u em relação a F = 2.84e-14 N
+
+QUESTÃO (f): MOLA k3 REDUZIDA DE 1000 PARA 10 N/m
+
+Elemento   |  C original (m/N) |  C com mola macia (m/N) |    Razão
+--------------------------------------------------------------------
+C11        |        7.0513e-04 |              8.2668e-04 |     1.17
+C22        |        1.2821e-03 |              2.0418e-03 |     1.59
+C33        |        1.3538e-03 |              2.6776e-03 |     1.98
+C44        |        1.1538e-03 |              1.6401e-03 |     1.42
+C55        |        8.8319e-04 |              1.0993e-03 |     1.24
+
+QUESTÃO (g): ESTRUTURA SEM RESTRIÇÕES NAS EXTREMIDADES (k0 = k5 = 0)
+
+Matriz de rigidez K [N/m]:
+[    800.0    -800.0       0.0       0.0       0.0]
+[   -800.0    2300.0   -1500.0       0.0       0.0]
+[      0.0   -1500.0    2500.0   -1000.0       0.0]
+[      0.0       0.0   -1000.0    2800.0   -1800.0]
+[      0.0       0.0       0.0   -1800.0    1800.0]
+
+Pivô nulo detectado na decomposição LU: K é singular (soma de cada linha igual a zero) e não pode ser invertida.
+

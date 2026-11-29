@@ -1,0 +1,40 @@
+ATIVIDADE 03 - NEWTON-RAPHSON PARA SISTEMAS NÃO LINEARES
+Divisão de vazão em dois ramos de tubulação em paralelo
+
+COEFICIENTES DE RESISTÊNCIA HIDRÁULICA (hL = R * Q^2)
+R1 = 6197.0143 s^2/m^5 | R2 = 29250.2302 s^2/m^5
+
+Estimativa inicial: Q1 = 0.030000 m^3/s | Q2 = 0.020000 m^3/s
+Critério de parada: max(|dQ1|, |dQ2|) < 1e-08 m^3/s
+
+  k |         Q1 |         Q2 |          F1 |          F2 |         dQ1 |         dQ2
+-------------------------------------------------------------------------------------
+  1 |   0.030000 |   0.020000 |   0.000e+00 |  -6.123e+00 |   3.971e-03 |  -3.971e-03
+  2 |   0.033971 |   0.016029 |   0.000e+00 |  -3.635e-01 |   2.676e-04 |  -2.676e-04
+  3 |   0.034239 |   0.015761 |   0.000e+00 |  -1.650e-03 |   1.226e-06 |  -1.226e-06
+  4 |   0.034240 |   0.015760 |   6.939e-18 |  -3.464e-08 |   2.573e-11 |  -2.573e-11
+Q1, Q2, F1 e F2: valores no início de cada iteração (F1 em m^3/s, F2 em m); dQ1 e dQ2: correções calculadas.
+
+Convergência atingida em 4 iterações
+Vazão no ramo 1: Q1 = 0.034240 m^3/s
+Vazão no ramo 2: Q2 = 0.015760 m^3/s
+Velocidades médias: U1 = 4.3596 m/s | U2 = 3.1354 m/s
+
+VERIFICAÇÃO FÍSICA
+Conservação da vazão: Q1 + Q2 = 0.050000 m^3/s (vazão total Q = 0.050000 m^3/s)
+Perda de carga no ramo 1: hL1 = 7.265197 m
+Perda de carga no ramo 2: hL2 = 7.265197 m
+
+VALIDAÇÃO COM A SOLUÇÃO ANALÍTICA (Q1/Q2 = sqrt(R2/R1))
+Q1 analítica = 0.034240 m^3/s | Q2 analítica = 0.015760 m^3/s
+Maior diferença em relação à solução numérica: 0.00e+00 m^3/s
+
+OUTRAS ESTIMATIVAS INICIAIS (questão f)
+
+Q1 inicial | Q2 inicial | Iterações |   Q1 final |   Q2 final | Solução física?
+-------------------------------------------------------------------------------
+     0.040 |      0.010 |         4 |   0.034240 |   0.015760 | sim
+     0.010 |      0.040 |         5 |   0.034240 |   0.015760 | sim
+     0.025 |      0.025 |         4 |   0.034240 |   0.015760 | sim
+     0.200 |      0.100 |         5 |   0.034240 |   0.015760 | sim
+     0.010 |     -0.020 |         9 |   0.092641 |  -0.042641 | não (vazão negativa)

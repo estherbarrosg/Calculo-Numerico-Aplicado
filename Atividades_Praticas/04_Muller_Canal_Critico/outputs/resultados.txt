@@ -1,0 +1,63 @@
+ATIVIDADE 04 - MÉTODO DE MÜLLER
+Profundidade crítica em um canal trapezoidal
+
+Dados: b = 4.0 m | z = 1.5 | g = 9.81 m/s^2 | Q = 20.0 m^3/s
+
+VALIDAÇÃO DO POLINÔMIO (Q = 20 m^3/s)
+
+Coef. |    Enunciado |    Calculado |  Diferença
+--------------------------------------------------
+   a6 |     33.10875 |     33.10875 |   0.00e+00
+   a5 |    264.87000 |    264.87000 |   0.00e+00
+   a4 |    706.32000 |    706.32000 |   1.14e-13
+   a3 |    627.84000 |    627.84000 |   0.00e+00
+   a2 |      0.00000 |      0.00000 |   0.00e+00
+   a1 |  -1200.00000 |  -1200.00000 |   0.00e+00
+   a0 |  -1600.00000 |  -1600.00000 |   0.00e+00
+
+Maior diferença entre os coeficientes: 1.14e-13
+Maior diferença entre forma expandida e forma fatorada (H = 0,5 a 2,0 m): 3.64e-12
+
+MÉTODO DE MÜLLER (H0, H1, H2 = 0.5, 1.0, 1.5 m; critério |H3 - H2| < 1e-08 m)
+
+  k |        H0 |        H1 |        H2 |        H3 |       f(H3) |       Erro
+------------------------------------------------------------------------------
+  1 |  0.500000 |  1.000000 |  1.500000 |  1.142989 |   -2.38e+02 |   3.57e-01
+  2 |  1.000000 |  1.500000 |  1.142989 |  1.169522 |   -1.34e+01 |   2.65e-02
+  3 |  1.500000 |  1.142989 |  1.169522 |  1.171030 |   -1.33e-01 |   1.51e-03
+  4 |  1.142989 |  1.169522 |  1.171030 |  1.171045 |    5.49e-06 |   1.50e-05
+  5 |  1.169522 |  1.171030 |  1.171045 |  1.171045 |   -2.27e-13 |   6.21e-10
+
+Convergência atingida em 5 iterações
+Profundidade crítica: Hc = 1.171045 m
+Verificação física: Fr^2 = 1.000000 (esperado: 1)
+Raiz admissível (real e positiva)? sim
+
+VALIDAÇÃO DO MÉTODO COM SOLUÇÃO ANALÍTICA (canal retangular)
+
+Hc por Müller (z = 0)       = 1.36591498 m (5 iterações)
+Hc analítica (z = 0)        = 1.36591498 m
+Diferença                   = 0.00e+00 m
+
+OUTRAS APROXIMAÇÕES INICIAIS, Q = 20 m^3/s (questão f)
+
+   H0 |    H1 |    H2 | Iter. |            Raiz encontrada | Raiz admissível?
+-----------------------------------------------------------------------------
+  0.5 |   1.0 |   1.5 |     5 |       +1.171045 +0.000000i | sim
+  1.0 |   2.0 |   3.0 |     9 |       +1.171045 +0.000000i | sim
+  0.5 |   1.5 |   2.5 |     8 |       +1.171045 +0.000000i | sim
+  0.1 |   0.3 |   0.6 |     7 |       -1.482600 +0.000000i | não
+  2.0 |   3.0 |   4.0 |    14 |       -0.427935 -1.422065i | não
+
+PROFUNDIDADE CRÍTICA PARA DIFERENTES VAZÕES
+
+ Q (m^3/s) |     Hc (m) | Iterações
+------------------------------------
+       5.0 |   0.507112 |         9
+      10.0 |   0.776569 |         7
+      15.0 |   0.989536 |         5
+      20.0 |   1.171045 |         5
+      25.0 |   1.331607 |         5
+      30.0 |   1.476888 |         4
+      35.0 |   1.610373 |         5
+      40.0 |   1.734394 |         6

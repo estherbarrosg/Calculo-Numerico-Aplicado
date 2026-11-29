@@ -1,0 +1,133 @@
+ATIVIDADE 05b - CONDICIONAMENTO E PIVOTEAMENTO PARCIAL
+Estrutura de barras articuladas
+
+PARTE 1 - SISTEMA 2x2: DETERMINANTE, CONDICIONAMENTO E SENSIBILIDADE
+
+Configuração         |      |det| | |sen(t1-t2)| |      cond |  dF (dp_y) |  dF (dp_x)
+--------------------------------------------------------------------------------------
+A: afastadas         |  7.660e-01 |    7.660e-01 | 2.409e+00 |  1.183e-02 |  1.261e-02
+B: próximas          |  1.745e-03 |    1.745e-03 | 1.309e+03 |  1.005e+00 |  5.643e+00
+C: quase paralelas   |  1.745e-04 |    1.745e-04 | 1.146e+04 |  2.000e-02 |  5.730e+01
+
+dF (dp_y): variação de F para +0.01 N na componente vertical (pedido no enunciado).
+dF (dp_x): variação de F para +0.01 N na componente horizontal (extra, para comparação).
+
+PARTE 2 - SISTEMA 5x5: ELIMINAÇÃO INGÊNUA x PIVOTEAMENTO PARCIAL
+
+CENÁRIO A: afastadas (theta1 = 15.0 graus, theta2 = 65.0 graus, phi = 45.0 graus)
+
+Sistema [A | b], com b = A * F_ref:
+[    0.2588     0.9063     1.0000     0.0000     0.0000 |   -26.6227]
+[    0.9659     0.4226     0.0000     0.0000     0.0000 |    62.7831]
+[    0.0000     0.0000    -1.0000     0.7071     0.0000 |     4.7487]
+[    0.0000     0.0000     0.0000    -0.7071    -1.0000 |   -39.7487]
+[    0.0000     0.0000     0.0000     0.0000     1.0000 |    15.0000]
+
+Eliminação ingênua
+  F calculado [N]: [100.000000, -80.000000, 20.000000, 35.000000, 15.000000]
+  Erro máximo em relação a F_ref: 4.263e-14 N
+  Resíduo (norma infinito): 2.842e-14
+  Trocas de linhas: nenhuma troca
+  FLOPs: 65 multiplicações/divisões + 50 somas/subtrações = 115
+
+Eliminação com pivoteamento parcial
+  F calculado [N]: [100.000000, -80.000000, 20.000000, 35.000000, 15.000000]
+  Erro máximo em relação a F_ref: 7.105e-15 N
+  Resíduo (norma infinito): 7.105e-15
+  Trocas de linhas: coluna 1: linha 1 <-> linha 2
+  FLOPs: 65 multiplicações/divisões + 50 somas/subtrações = 115
+
+Etapas do pivoteamento (k, linha pivô p, pivô após a troca):
+  k = 1 | p = 2 | pivô = 0.96592583
+  [    0.9659     0.4226     0.0000     0.0000     0.0000 |    62.7831]
+  [    0.0000     0.7931     1.0000     0.0000     0.0000 |   -43.4454]
+  [    0.0000     0.0000    -1.0000     0.7071     0.0000 |     4.7487]
+  [    0.0000     0.0000     0.0000    -0.7071    -1.0000 |   -39.7487]
+  [    0.0000     0.0000     0.0000     0.0000     1.0000 |    15.0000]
+  k = 2 | p = 2 | pivô = 0.79306757
+  [    0.9659     0.4226     0.0000     0.0000     0.0000 |    62.7831]
+  [    0.0000     0.7931     1.0000     0.0000     0.0000 |   -43.4454]
+  [    0.0000     0.0000    -1.0000     0.7071     0.0000 |     4.7487]
+  [    0.0000     0.0000     0.0000    -0.7071    -1.0000 |   -39.7487]
+  [    0.0000     0.0000     0.0000     0.0000     1.0000 |    15.0000]
+  k = 3 | p = 3 | pivô = -1.00000000
+  [    0.9659     0.4226     0.0000     0.0000     0.0000 |    62.7831]
+  [    0.0000     0.7931     1.0000     0.0000     0.0000 |   -43.4454]
+  [    0.0000     0.0000    -1.0000     0.7071     0.0000 |     4.7487]
+  [    0.0000     0.0000     0.0000    -0.7071    -1.0000 |   -39.7487]
+  [    0.0000     0.0000     0.0000     0.0000     1.0000 |    15.0000]
+  k = 4 | p = 4 | pivô = -0.70710678
+  [    0.9659     0.4226     0.0000     0.0000     0.0000 |    62.7831]
+  [    0.0000     0.7931     1.0000     0.0000     0.0000 |   -43.4454]
+  [    0.0000     0.0000    -1.0000     0.7071     0.0000 |     4.7487]
+  [    0.0000     0.0000     0.0000    -0.7071    -1.0000 |   -39.7487]
+  [    0.0000     0.0000     0.0000     0.0000     1.0000 |    15.0000]
+
+CENÁRIO C: quase paralelas (theta1 = 0.01 graus, theta2 = 0.02 graus, phi = 45.0 graus)
+
+Sistema [A | b], com b = A * F_ref:
+[    0.0002     0.0003     1.0000     0.0000     0.0000 |    19.9895]
+[    1.0000     1.0000     0.0000     0.0000     0.0000 |    20.0000]
+[    0.0000     0.0000    -1.0000     0.7071     0.0000 |     4.7487]
+[    0.0000     0.0000     0.0000    -0.7071    -1.0000 |   -39.7487]
+[    0.0000     0.0000     0.0000     0.0000     1.0000 |    15.0000]
+
+Eliminação ingênua
+  F calculado [N]: [100.000000, -80.000000, 20.000000, 35.000000, 15.000000]
+  Erro máximo em relação a F_ref: 6.277e-11 N
+  Resíduo (norma infinito): 4.576e-12
+  Trocas de linhas: nenhuma troca
+  FLOPs: 65 multiplicações/divisões + 50 somas/subtrações = 115
+
+Eliminação com pivoteamento parcial
+  F calculado [N]: [100.000000, -80.000000, 20.000000, 35.000000, 15.000000]
+  Erro máximo em relação a F_ref: 5.151e-11 N
+  Resíduo (norma infinito): 0.000e+00
+  Trocas de linhas: coluna 1: linha 1 <-> linha 2
+  FLOPs: 65 multiplicações/divisões + 50 somas/subtrações = 115
+
+Etapas do pivoteamento (k, linha pivô p, pivô após a troca):
+  k = 1 | p = 2 | pivô = 0.99999998
+  [    1.0000     1.0000     0.0000     0.0000     0.0000 |    20.0000]
+  [    0.0000     0.0002     1.0000     0.0000     0.0000 |    19.9860]
+  [    0.0000     0.0000    -1.0000     0.7071     0.0000 |     4.7487]
+  [    0.0000     0.0000     0.0000    -0.7071    -1.0000 |   -39.7487]
+  [    0.0000     0.0000     0.0000     0.0000     1.0000 |    15.0000]
+  k = 2 | p = 2 | pivô = 0.00017453
+  [    1.0000     1.0000     0.0000     0.0000     0.0000 |    20.0000]
+  [    0.0000     0.0002     1.0000     0.0000     0.0000 |    19.9860]
+  [    0.0000     0.0000    -1.0000     0.7071     0.0000 |     4.7487]
+  [    0.0000     0.0000     0.0000    -0.7071    -1.0000 |   -39.7487]
+  [    0.0000     0.0000     0.0000     0.0000     1.0000 |    15.0000]
+  k = 3 | p = 3 | pivô = -1.00000000
+  [    1.0000     1.0000     0.0000     0.0000     0.0000 |    20.0000]
+  [    0.0000     0.0002     1.0000     0.0000     0.0000 |    19.9860]
+  [    0.0000     0.0000    -1.0000     0.7071     0.0000 |     4.7487]
+  [    0.0000     0.0000     0.0000    -0.7071    -1.0000 |   -39.7487]
+  [    0.0000     0.0000     0.0000     0.0000     1.0000 |    15.0000]
+  k = 4 | p = 4 | pivô = -0.70710678
+  [    1.0000     1.0000     0.0000     0.0000     0.0000 |    20.0000]
+  [    0.0000     0.0002     1.0000     0.0000     0.0000 |    19.9860]
+  [    0.0000     0.0000    -1.0000     0.7071     0.0000 |     4.7487]
+  [    0.0000     0.0000     0.0000    -0.7071    -1.0000 |   -39.7487]
+  [    0.0000     0.0000     0.0000     0.0000     1.0000 |    15.0000]
+
+PRECISÃO REDUZIDA (arredondamento a n algarismos significativos em cada operação)
+
+Cenário              | Algarismos |  Erro ingênua (N) |  Erro pivoteamento (N)
+-------------------------------------------------------------------------------
+A: afastadas         |          4 |         1.000e-02 |              1.000e-02
+A: afastadas         |          6 |         8.000e-04 |              1.000e-04
+C: quase paralelas   |          4 |         2.000e+01 |              2.273e+01
+C: quase paralelas   |          6 |         2.680e-01 |              2.141e-01
+
+SENSIBILIDADE DO SISTEMA 5x5 (pivoteamento parcial, perturbação de +0.01 N)
+
+Cenário              |   ||db|| |  ||dF|| (b2, pedido) |  ||dF|| (b1, extra)
+----------------------------------------------------------------------------
+A: afastadas         |    0.010 |            1.183e-02 |           1.261e-02
+C: quase paralelas   |    0.010 |            2.000e-02 |           5.730e+01
+
+CASO LIMITE: theta1 = theta2 = 15.0 graus (questão f)
+
+Pivô nulo detectado: as colunas 1 e 2 da matriz são idênticas, a matriz é singular e a eliminação foi interrompida.
