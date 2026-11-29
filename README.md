@@ -125,5 +125,3 @@ Seguindo o Manual de Boas Práticas da disciplina:
 ## Bibliografia geral
 
 - CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. 5. ed. McGraw-Hill, 2008.
-- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Plano de Ensino: ENM0227 - Cálculo Numérico Aplicado*. Semestre 2026/2.
-- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Manual de boas práticas: Cálculo Numérico Aplicado*. Brasília, 2026.
