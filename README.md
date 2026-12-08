@@ -115,7 +115,6 @@ As instruções detalhadas de cada programa estão no `README.md` da respectiva 
 
 ## Convenções de código
 
-Seguindo o Manual de Boas Práticas da disciplina:
 
 - Somente funcionalidades matemáticas básicas e gráficos (`matplotlib`); nenhuma função pronta que resolva diretamente o problema numérico.
 - Nomes de variáveis autoexplicativos, código comentado e sem variáveis não utilizadas.
