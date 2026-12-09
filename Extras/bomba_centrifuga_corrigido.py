@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-# SIMULADO 1 - 1ª PROVA DE CÁLCULO NUMÉRICO APLICADO
 # Seleção e operação de uma bomba centrífuga
 #
 # O que o programa faz (na ordem das questões):
