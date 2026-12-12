@@ -1,0 +1,15 @@
+Oscilador massa-mola-amortecedor por RK4 (sistema de 2 EDOs)
+wn =   2.0000 rad/s   zeta =   0.1000   wd =   1.9900 rad/s
+periodo amortecido Td = 2 pi/wd =   3.1574 s
+
+Trajetoria com h =  0.10 s (outputs/trajetoria.dat):
+  x(10 s) RK4   =   0.0039575697 m
+  x(10 s) exato =   0.0039558012 m
+  energia inicial =   5.0000E-03 J
+  energia final   =   1.0093E-04 J (  2.02 % da inicial)
+
+    h [s]   passos   erro em x(10 s) [m]   ordem observada
+   0.4000       25          3.3487E-04
+   0.2000       50          2.6929E-05           3.636
+   0.1000      100          1.7685E-06           3.929
+   0.0500      200          1.1194E-07           3.982

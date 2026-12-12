@@ -220,5 +220,5 @@ O valor numérico, 0,702293 m, é cerca de 2,7% maior. A diferença é coerente 
 
 ## 12. Bibliografia específica
 
-- CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. McGraw-Hill. (Capítulo sobre métodos intervalares: bisseção e falsa posição.)
-- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade Prática de Programação: Métodos da Bisseção e da Falsa Posição*. Cálculo Numérico Aplicado (ENM0227), 2026.
+- CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. 5. ed. São Paulo: McGraw-Hill, 2008. (Capítulo sobre métodos intervalares: bisseção e falsa posição.)
+- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade Prática de Programação: Métodos da Bisseção e da Falsa Posição*. Brasília: UnB, 2026. Material da disciplina Cálculo Numérico Aplicado (ENM0227).

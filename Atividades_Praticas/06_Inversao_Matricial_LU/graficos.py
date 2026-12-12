@@ -65,5 +65,6 @@ def main():
     print("Figura salva em outputs/: flexibilidade.png")
 
 
+# Roda main() só quando o arquivo é executado diretamente (não quando é importado)
 if __name__ == "__main__":
     main()

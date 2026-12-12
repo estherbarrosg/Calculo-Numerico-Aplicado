@@ -44,6 +44,7 @@ def newton_raphson(funcao, derivada, chute_inicial, tolerancia, max_iteracoes):
     historico = []
     aproximacao_atual = chute_inicial
 
+    # Cada volta faz um passo de Newton: segue a reta tangente até ela cruzar o eixo x
     for iteracao in range(1, max_iteracoes + 1):
         f_atual = funcao(aproximacao_atual)
         derivada_atual = derivada(aproximacao_atual)
@@ -61,6 +62,7 @@ def newton_raphson(funcao, derivada, chute_inicial, tolerancia, max_iteracoes):
 
         historico.append((iteracao, aproximacao_atual, f_atual, erro))
 
+        # Critério de parada: o erro relativo aproximado ficou abaixo da tolerância
         if erro < tolerancia:
             return aproximacao_nova, historico, True
 
@@ -104,6 +106,7 @@ def secante(funcao, chute_anterior, chute_atual, tolerancia, max_iteracoes):
     f_anterior = funcao(aproximacao_anterior)
     f_atual = funcao(aproximacao_atual)
 
+    # Cada volta faz um passo da secante: a derivada é trocada pela inclinação entre os dois últimos pontos
     for iteracao in range(1, max_iteracoes + 1):
         # Proteção: se f tem o mesmo valor nos dois pontos, a secante é
         # horizontal e a divisão abaixo seria impossível. (Chutes iguais também
@@ -122,6 +125,7 @@ def secante(funcao, chute_anterior, chute_atual, tolerancia, max_iteracoes):
 
         historico.append((iteracao, aproximacao_atual, f_atual, erro))
 
+        # Critério de parada: o erro relativo aproximado ficou abaixo da tolerância
         if erro < tolerancia:
             return aproximacao_nova, historico, True
 

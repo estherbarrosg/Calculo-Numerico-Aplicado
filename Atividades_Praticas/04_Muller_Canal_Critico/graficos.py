@@ -91,5 +91,6 @@ def main():
     print("Figuras salvas em outputs/: curva_polinomio.png e hc_vs_vazao.png")
 
 
+# Roda main() só quando o arquivo é executado diretamente (não quando é importado)
 if __name__ == "__main__":
     main()

@@ -239,5 +239,5 @@ A fórmula $`\Delta H = -2c/(b_M \pm D)`$ tem duas versões. Quando $`b_M`$ e $`
 
 ## 12. Bibliografia específica
 
-- CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. McGraw-Hill. (Capítulos sobre métodos abertos: Müller, e sobre raízes de polinômios.)
-- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade Prática de Programação: Método de Müller para Determinação da Profundidade Crítica em um Canal Trapezoidal*. Cálculo Numérico Aplicado (ENM0227), 2026.
+- CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. 5. ed. São Paulo: McGraw-Hill, 2008. (Capítulos sobre métodos abertos: Müller, e sobre raízes de polinômios.)
+- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade Prática de Programação: Método de Müller para Determinação da Profundidade Crítica em um Canal Trapezoidal*. Brasília: UnB, 2026. Material da disciplina Cálculo Numérico Aplicado (ENM0227).

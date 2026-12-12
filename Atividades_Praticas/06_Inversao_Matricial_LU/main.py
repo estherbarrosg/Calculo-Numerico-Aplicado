@@ -140,6 +140,7 @@ def secao_parte2():
     linhas.append(f"Erro máximo de simetria de C: {erro_simetria(matriz_c):.2e}")
     linhas.extend(["", "DESLOCAMENTOS u = C*F PARA F = "
                        + str([f"{valor:.0f}" for valor in carregamento]).replace("'", "") + " N"])
+    # Um deslocamento por nó, em metros e em milímetros
     for i in range(n):
         linhas.append(f"u{i + 1} = {deslocamentos[i]:10.6f} m ({deslocamentos[i] * 1000:8.3f} mm)")
     linhas.append(f"Verificação: erro máximo de K*u em relação a F = {residuo_forcas:.2e} N")
@@ -161,6 +162,7 @@ def secao_mola_macia():
         f"{'Elemento':<10} | {'C original (m/N)':>17} | {'C com mola macia (m/N)':>23} | {'Razão':>8}",
         "-" * 68,
     ]
+    # Compara a flexibilidade de cada nó (diagonal de C) antes e depois de amolecer a mola
     for i in range(len(c_original)):
         linhas.append(f"C{i + 1}{i + 1:<8} | {c_original[i][i]:17.4e} | "
                       f"{c_macia[i][i]:23.4e} | {c_macia[i][i] / c_original[i][i]:8.2f}")
@@ -179,6 +181,7 @@ def secao_sem_restricoes():
               "Matriz de rigidez K [N/m]:"]
     linhas.extend(formatar_matriz(matriz_livre, "{:9.1f}"))
     linhas.append("")
+    # Sem apoios, K é singular: a decomposição LU encontra pivô nulo e não há inversa
     if matriz_c is None:
         linhas.append("Pivô nulo detectado na decomposição LU: K é singular (soma de cada linha "
                       "igual a zero) e não pode ser invertida.")
@@ -192,6 +195,7 @@ def main():
         "Flexibilidade de uma estrutura de molas",
         "",
     ]
+    # Monta o relatório juntando as seções na ordem do enunciado
     for secao in (secao_parte1, secao_parte2, secao_mola_macia, secao_sem_restricoes):
         relatorio.extend(secao())
         relatorio.append("")

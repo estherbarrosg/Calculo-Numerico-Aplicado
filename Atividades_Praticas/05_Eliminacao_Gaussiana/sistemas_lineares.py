@@ -37,8 +37,11 @@ def maior_valor_absoluto(matriz):
         maior |A_ij|
     """
     maior = 0.0
+    # Percorre todas as linhas da matriz
     for linha in matriz:
+        # e todos os elementos de cada linha
         for valor in linha:
+            # Guarda o maior valor absoluto encontrado até agora
             if abs(valor) > maior:
                 maior = abs(valor)
     return maior
@@ -57,6 +60,7 @@ def arredondar(valor, algarismos_significativos):
     Saída:
         valor arredondado
     """
+    # Sem arredondamento pedido (precisão total) ou valor zero (log10 indefinido): devolve o valor original
     if algarismos_significativos is None or valor == 0.0:
         return valor
     casas_decimais = algarismos_significativos - 1 - math.floor(math.log10(abs(valor)))
@@ -115,8 +119,11 @@ def eliminacao_gaussiana(matriz_A, vetor_b, usar_pivoteamento, tolerancia_pivo,
         # a linha de maior |A_ik| entre k e n-1. A busca é feita uma vez por
         # coluna, fora do laço das linhas eliminadas.
         linha_pivo = k
+        # No pivoteamento parcial, procura a linha de maior |A[i][k]| abaixo da diagonal
         if usar_pivoteamento:
+            # Percorre as linhas abaixo da linha k
             for i in range(k + 1, n):
+                # Elemento maior em módulo: essa linha passa a ser a candidata a pivô
                 if abs(A[i][k]) > abs(A[linha_pivo][k]):
                     linha_pivo = i
 
@@ -135,6 +142,7 @@ def eliminacao_gaussiana(matriz_A, vetor_b, usar_pivoteamento, tolerancia_pivo,
             multiplicador = arredondar(A[i][k] / A[k][k], algarismos_significativos)
             contagem_mult_div += 1  # divisão
 
+            # Atualiza o restante da linha i: A[i][j] <- A[i][j] - m * A[k][j], com arredondamento
             for j in range(k + 1, n):
                 produto = arredondar(multiplicador * A[k][j], algarismos_significativos)
                 A[i][j] = arredondar(A[i][j] - produto, algarismos_significativos)
@@ -164,8 +172,10 @@ def eliminacao_gaussiana(matriz_A, vetor_b, usar_pivoteamento, tolerancia_pivo,
     solucao[n - 1] = arredondar(b[n - 1] / A[n - 1][n - 1], algarismos_significativos)
     contagem_mult_div += 1  # divisão
 
+    # Da penúltima linha até a primeira, cada incógnita usa as que já foram calculadas abaixo
     for i in range(n - 2, -1, -1):
         soma = b[i]
+        # Subtrai os termos das incógnitas já conhecidas (à direita da diagonal)
         for j in range(i + 1, n):
             produto = arredondar(A[i][j] * solucao[j], algarismos_significativos)
             soma = arredondar(soma - produto, algarismos_significativos)
@@ -215,7 +225,9 @@ def produto_matriz_vetor(matriz, vetor):
     """
     n = len(vetor)
     resultado = [0.0] * n
+    # Para cada linha da matriz,
     for i in range(n):
+        # soma os produtos dos elementos da linha pelos elementos do vetor
         for j in range(n):
             resultado[i] += matriz[i][j] * vetor[j]
     return resultado
@@ -283,6 +295,7 @@ def numero_condicao_infinito_2x2(matriz):
     a, b = matriz[0]
     c, d = matriz[1]
     determinante = a * d - b * c
+    # Determinante nulo: a matriz não tem inversa e o número de condição é infinito
     if determinante == 0:
         return math.inf
     inversa = [[d / determinante, -b / determinante],
@@ -302,6 +315,7 @@ def formatar_sistema(matriz, vetor_b):
         lista de strings
     """
     linhas = []
+    # Uma linha de texto por equação: coeficientes de A e, depois da barra, o termo de b
     for linha, valor_b in zip(matriz, vetor_b):
         elementos = " ".join(f"{valor:10.4f}" for valor in linha)
         linhas.append(f"[{elementos} | {valor_b:10.4f}]")

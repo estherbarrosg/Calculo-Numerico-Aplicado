@@ -6,6 +6,10 @@
 
 Uma barra metálica de 30 cm é aquecida por $`N = 20`$ aquecedores elétricos independentes, um em cada volume de controle. A barra perde calor por convecção lateral para o ambiente e tem as extremidades isoladas. Deseja-se escolher as 20 potências $`Q_i`$ para que a temperatura se aproxime de um perfil desejado $`T_d(x)`$ (um "sino" centrado na barra, com 60 K acima do ambiente), **sem exigir potências excessivas**. Como as temperaturas dependem linearmente das potências, a função objetivo é uma quadrática em $`Q \in \mathbb{R}^{20}`$, e a solução é obtida pelo aclive máximo com o passo que minimiza exatamente $`J`$ ao longo de cada direção.
 
+![Esquema da barra com 20 aquecedores e do perfil de temperatura desejado](docs/esquema_barra.png)
+
+*Figura 1: barra dividida em 20 volumes, cada um com um aquecedor de potência $`Q_i`$, convecção lateral e extremidades isoladas. Acima, o perfil de temperatura desejado nos centros dos volumes.*
+
 O programa:
 
 1. resolve o sistema térmico com Thomas e faz o **teste obrigatório** $`Q = 0 \Rightarrow T_i = T_\infty`$;
@@ -82,7 +86,7 @@ Com $`z = A^{-1} g`$ (um terceiro sistema com Thomas), $`g^T H g = \dfrac{z^T z}
 \alpha = \frac{g^T g}{\dfrac{z^T z}{\Delta T_{ref}^2} + \dfrac{\lambda\, g^T g}{Q_{ref}^2}}
 ```
 
-Essa expressão só vale porque a Hessiana $`H`$ é **constante** (função quadrática). Para funções não quadráticas seria preciso uma busca linear em $`\varphi(\alpha)`$, por razão áurea ou interpolação quadrática (veja a Atividade Prática 08).
+Essa expressão só vale porque a Hessiana $`H`$ é **constante** (função quadrática). Para funções não quadráticas seria preciso uma busca linear em $`\varphi(\alpha)`$, por razão áurea ou interpolação quadrática (veja a [Atividade Prática 07](../Atividades_Praticas/07_Otimizacao_Isolamento_Termico)).
 
 ### Hessiana e velocidade de convergência
 
@@ -113,7 +117,8 @@ PPC_04_Aclive_Maximo_Barra/
 ├── operacoes_vetoriais.py       Produto escalar e norma euclidiana
 ├── graficos.py                  Gera as figuras de outputs/ (usa matplotlib)
 ├── docs/
-│   └── APC4_Esther_Barros_Gomes.pdf   Parte teórica (APC4) resolvida
+│   ├── APC4_Esther_Barros_Gomes.pdf   Parte teórica (APC4) resolvida
+│   └── esquema_barra.png              Esquema do problema (Figura 1 deste README)
 └── outputs/
     ├── resultados.txt                 Relatório gerado pelo main.py
     ├── solucoes_por_lambda.txt        Tabela x, T_d, T e Q de cada lambda (colunas)
@@ -352,5 +357,5 @@ O que o gradiente e o passo ótimo precisam são produtos $`A^{-1}v`$ (para $`T`
 ## 12. Bibliografia específica
 
 - CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. 5. ed. São Paulo: McGraw-Hill, 2008. (Otimização multidimensional sem restrições: métodos de gradiente.)
-- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. GONTIJO, Rafael Gabler. *Atividade e Programa para casa #4*. Cálculo Numérico Aplicado (ENM0227), 9 nov. 2026.
-- GONTIJO, Rafael Gabler. *Notas de aula do curso de Cálculo Numérico Aplicado*. Universidade de Brasília, 2026.
+- GONTIJO, Rafael Gabler. *Atividade e Programa para Casa #4*. Brasília: Universidade de Brasília, Departamento de Engenharia Mecânica, 9 nov. 2026. Material da disciplina Cálculo Numérico Aplicado (ENM0227).
+- GONTIJO, Rafael Gabler. *Notas de aula do curso de Cálculo Numérico Aplicado*. Brasília: Universidade de Brasília, 2026.

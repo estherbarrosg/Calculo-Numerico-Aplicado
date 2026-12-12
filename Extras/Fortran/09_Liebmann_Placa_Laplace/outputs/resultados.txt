@@ -1,0 +1,17 @@
+Liebmann: placa quadrada com  21 x  21 nos
+Criterio de parada: maior variacao <   1.0E-06 C
+lambda otimo teorico = 2/(1 + sin(pi/n)) =  1.72945
+
+Caso 1: lateral direita a 0 C (Dirichlet)
+   lambda   iteracoes   T(centro) [C]   T(direita, meio) [C]
+  1.00000         563       24.999960            0.000000
+  1.50000         198       24.999989            0.000000
+  1.72945          72       24.999999            0.000000
+  1.90000         181       25.000000            0.000000
+
+Caso 2: lateral direita isolada (Neumann)
+   lambda   iteracoes   T(centro) [C]   T(direita, meio) [C]
+  1.00000         896       36.397598           44.488023
+  1.50000         316       36.397630           44.488068
+  1.72945         137       36.397640           44.488081
+  1.90000         182       36.397647           44.488087

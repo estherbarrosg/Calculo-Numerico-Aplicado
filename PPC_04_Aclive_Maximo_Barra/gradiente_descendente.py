@@ -51,6 +51,7 @@ def gradiente_descendente(sistema, peso_lambda):
         erro_termico (E_T, erro quadrático médio de temperatura [K]),
         norma_potencias (||Q*||_2 [W])
     """
+    # Peso negativo premiaria potências grandes: não faz sentido
     if peso_lambda < 0:
         raise ValueError("O peso lambda não pode ser negativo.")
 
@@ -60,17 +61,21 @@ def gradiente_descendente(sistema, peso_lambda):
     convergiu = False
     iteracao = 0
 
+    # Cada volta avalia J e o gradiente e dá um passo na direção de maior descida
     while True:
         temperaturas, j, gradiente = avaliar(sistema, potencias, peso_lambda)
         norma_gradiente = norma_euclidiana(gradiente)
         historico_j.append(j)
         historico_norma_gradiente.append(norma_gradiente)
 
+        # J infinito ou NaN: o método divergiu
         if not math.isfinite(j):
             raise ArithmeticError("O método divergiu: J deixou de ser um número finito.")
+        # Critério de parada: gradiente praticamente nulo (ponto de mínimo)
         if norma_gradiente < tolerancia_gradiente:
             convergiu = True
             break
+        # Limite de iterações atingido sem convergir
         if iteracao >= max_iteracoes:
             break    # J e o gradiente acima já correspondem ao Q final
 

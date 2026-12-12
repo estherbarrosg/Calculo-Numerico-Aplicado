@@ -1,0 +1,44 @@
+PPC SURPRESA - MÉTODO DE GAUSS-SEIDEL: CONDUÇÃO DE CALOR EM UMA PLACA
+Placa de 1 m x 1 m: borda inferior a 100 °C, demais bordas a 20 °C
+
+Critério de parada: variação máxima entre varreduras < 1e-06 °C (máximo de 100000 iterações)
+
+  n |    h (m) | Iterações | Convergiu | Erro final |  Máx. |r|
+----------------------------------------------------------------
+  5 |  0.16667 |        56 |       sim |   8.49e-07 |  1.70e-06
+ 10 |  0.09091 |       178 |       sim |   9.70e-07 |  1.86e-06
+ 20 |  0.04762 |       598 |       sim |   9.79e-07 |  1.94e-06
+
+Temperatura do nó central (n = 5): T = 40.0000 °C [nó [3][3] em Python, T(4,4) no enunciado]
+
+TEMPERATURAS PARA n = 5 (primeira linha: borda superior; última: borda inferior) [°C]
+
+  20.00   20.00   20.00   20.00   20.00   20.00   20.00
+  20.00   22.51   24.28   24.91   24.28   22.51   20.00
+  20.00   25.74   29.70   31.08   29.70   25.74   20.00
+  20.00   30.77   37.69   40.00   37.69   30.77   20.00
+  20.00   39.64   50.30   53.54   50.30   39.64   20.00
+  20.00   57.49   70.34   73.55   70.34   57.49   20.00
+  20.00  100.00  100.00  100.00  100.00  100.00   20.00
+
+VALIDAÇÃO
+
+Temperatura central analítica (série de Fourier): 40.0000 °C (por simetria, é a média das quatro bordas: (100 + 20 + 20 + 20)/4 = 40 °C)
+Diferença para o valor numérico (n = 5): 2.55e-06 °C
+
+  n | Erro máx. região central (°C) |  Erro máx. todos os nós (°C)
+-------------------------------------------------------------------
+  5 |                        0.3607 |                       0.7543
+ 10 |                        0.1760 |                       0.5902
+ 20 |                        0.0479 |                       0.5756
+
+Região central: 0.25 <= x, y <= 0.75 m.
+
+GAUSS-SEIDEL GENÉRICO COM RELAXAMENTO (sistema 3x3, tolerância relativa 1e-06)
+
+lambda | Iterações |         x1 |         x2 |         x3 |  Máx. |r|
+----------------------------------------------------------------------
+   0.8 |        12 |   2.469238 |   4.506778 |   2.376434 |  4.16e-06
+   1.0 |         7 |   2.469239 |   4.506778 |   2.376434 |  2.63e-07
+   1.1 |        10 |   2.469239 |   4.506778 |   2.376434 |  3.71e-07
+   1.2 |        13 |   2.469239 |   4.506778 |   2.376434 |  5.25e-07

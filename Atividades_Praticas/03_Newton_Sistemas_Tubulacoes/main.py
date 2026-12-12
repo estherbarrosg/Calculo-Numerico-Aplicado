@@ -72,6 +72,7 @@ def formatar_tabela_iteracoes(historico):
                  f"{'dQ1':>11} | {'dQ2':>11}")
     linhas = [cabecalho, "-" * len(cabecalho)]
 
+    # Uma linha da tabela por iteração registrada no histórico
     for k, vazao1, vazao2, f1, f2, correcao1, correcao2 in historico:
         linhas.append(f"{k:3d} | {vazao1:10.6f} | {vazao2:10.6f} | {f1:11.3e} | "
                       f"{f2:11.3e} | {correcao1:11.3e} | {correcao2:11.3e}")
@@ -90,8 +91,10 @@ def classificar_solucao(vazao_ramo1, vazao_ramo2, convergiu):
     Saída:
         texto: "sim", "não (vazão negativa)" ou "não convergiu"
     """
+    # Sem convergência não há solução para classificar
     if not convergiu:
         return "não convergiu"
+    # Fisicamente válida só se a água escoa no sentido previsto nos dois ramos (vazões positivas)
     if vazao_ramo1 > 0 and vazao_ramo2 > 0:
         return "sim"
     return "não (vazão negativa)"
@@ -148,6 +151,7 @@ def formatar_teste_estimativas():
                  f"{'Q1 final':>10} | {'Q2 final':>10} | Solução física?")
     linhas = [cabecalho, "-" * len(cabecalho)]
 
+    # Testa cada par de chutes alternativos para ver se Newton chega à mesma solução
     for chute_ramo1, chute_ramo2 in chutes_alternativos:
         vazao1, vazao2, historico, convergiu = newton_raphson_sistema_2x2(
             funcoes_sistema, jacobiana_sistema, chute_ramo1, chute_ramo2,
@@ -190,6 +194,7 @@ def main():
                      "dQ1 e dQ2: correções calculadas.")
     relatorio.append("")
 
+    # Convergiu: reporta vazões e perdas; senão, avisa que o método parou pelo limite
     if convergiu:
         relatorio.extend(montar_secao_resultados(vazao1, vazao2, len(historico)))
     else:

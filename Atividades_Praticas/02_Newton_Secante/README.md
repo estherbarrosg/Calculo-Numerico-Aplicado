@@ -206,5 +206,5 @@ A secante é o Newton-Raphson com a derivada $`f'(T_k)`$ trocada por uma aproxim
 
 ## 12. Bibliografia específica
 
-- CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. McGraw-Hill. (Capítulo sobre métodos abertos: Newton-Raphson e secante.)
-- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade Prática de Programação: Métodos de Newton-Raphson e da Secante*. Cálculo Numérico Aplicado (ENM0227), 2026.
+- CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. 5. ed. São Paulo: McGraw-Hill, 2008. (Capítulo sobre métodos abertos: Newton-Raphson e secante.)
+- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade Prática de Programação: Métodos de Newton-Raphson e da Secante*. Brasília: UnB, 2026. Material da disciplina Cálculo Numérico Aplicado (ENM0227).

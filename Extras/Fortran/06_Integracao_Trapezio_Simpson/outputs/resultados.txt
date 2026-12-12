@@ -1,0 +1,16 @@
+Parte A - integral de sen(x) em [0, pi] (exata = 2)
+   n       trapezio           erro        Simpson           erro
+   4   1.8961188979    -1.0388E-01   2.0045597550     4.5598E-03
+   8   1.9742316019    -2.5768E-02   2.0002691699     2.6917E-04
+  16   1.9935703438    -6.4297E-03   2.0000165910     1.6591E-05
+  32   1.9983933610    -1.6066E-03   2.0000010334     1.0334E-06
+Razoes entre erros consecutivos (n -> 2n):
+  n =   4 ->   8:  trapezio    4.031   Simpson   16.940
+  n =   8 ->  16:  trapezio    4.008   Simpson   16.224
+  n =  16 ->  32:  trapezio    4.002   Simpson   16.055
+
+Parte B - energia do painel solar (t em h, P em W)
+  pontos lidos =   13 | intervalos =   12 | h =   1.00 h
+  E trapezio =    2281.00 Wh
+  E Simpson  =    2296.47 Wh
+  E Simpson  =      8.267 MJ

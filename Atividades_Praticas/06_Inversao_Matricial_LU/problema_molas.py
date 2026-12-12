@@ -45,6 +45,7 @@ def montar_matriz_rigidez(constantes_molas):
     n = len(constantes_molas) - 1   # número de nós móveis (graus de liberdade)
     matriz_rigidez = [[0.0 for _ in range(n)] for _ in range(n)]
 
+    # Monta a linha i da matriz de rigidez (cada nó está ligado a duas molas)
     for i in range(n):
         # Diagonal: soma das duas molas ligadas ao nó i
         matriz_rigidez[i][i] = constantes_molas[i] + constantes_molas[i + 1]

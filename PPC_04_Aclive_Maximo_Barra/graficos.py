@@ -66,6 +66,7 @@ def figura_caso_base(resultados, pasta_de_saida):
 def figura_historico(resultados, pasta_de_saida):
     """J (esquerda) e norma do gradiente (direita) por iteração, para cada lambda."""
     figura, (ax_j, ax_g) = plt.subplots(1, 2, figsize=(11, 4.2))
+    # Uma curva de J e da norma do gradiente por valor de lambda
     for cor, resultado in zip(CORES, resultados):
         rotulo = f"$\\lambda$ = {resultado['peso_lambda']:g} ({resultado['iteracoes']} it.)"
         ax_j.semilogy(resultado["historico_j"], color=cor, linewidth=ESPESSURA_LINHA, label=rotulo)
@@ -89,6 +90,7 @@ def figura_perfis(resultados, pasta_de_saida):
     figura, ax = plt.subplots(figsize=(7.5, 4.8))
     ax.plot(posicoes_dos_centros, temperatura_desejada, "--", color="black", linewidth=ESPESSURA_LINHA,
             label="desejado $T_d$")
+    # Um perfil de temperatura por valor de lambda
     for cor, resultado in zip(CORES, resultados):
         ax.plot(posicoes_dos_centros, resultado["temperaturas"], "o-", color=cor, linewidth=ESPESSURA_LINHA,
                 markersize=4, label=f"$T_i$, $\\lambda$ = {resultado['peso_lambda']:g}")
@@ -104,6 +106,7 @@ def figura_perfis(resultados, pasta_de_saida):
 def figura_potencias(resultados, pasta_de_saida):
     """Potências ótimas para cada lambda (valores negativos = resfriamento)."""
     figura, ax = plt.subplots(figsize=(7.5, 4.8))
+    # Um perfil de potências por valor de lambda
     for cor, resultado in zip(CORES, resultados):
         ax.plot(posicoes_dos_centros, resultado["potencias"], "o-", color=cor, linewidth=ESPESSURA_LINHA,
                 markersize=4, label=f"$\\lambda$ = {resultado['peso_lambda']:g}")
@@ -147,5 +150,6 @@ def main():
     figura_acoplamento(aquecimento, pasta_de_saida)
 
 
+# Roda main() só quando o arquivo é executado diretamente (não quando é importado)
 if __name__ == "__main__":
     main()

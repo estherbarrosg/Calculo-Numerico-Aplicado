@@ -1,0 +1,14 @@
+Interpolacao de Newton para f(x) = ln x, pontos x = 1, 4, 6, 5
+Tabela de diferencas divididas (linha i, ordens 0, 1, 2, ...):
+  i = 1:   0.00000000   0.46209812  -0.05187311   0.00786553
+  i = 2:   1.38629436   0.20273255  -0.02041100
+  i = 3:   1.79175947   0.18232156
+  i = 4:   1.60943791
+Coeficientes do polinomio (primeira linha): b0, b1, b2, b3
+   0.00000000   0.46209812  -0.05187311   0.00786553
+
+Valor exato: ln 2 =   0.69314718
+ grau     p(2)        erro relativo [%]
+    1    0.46209812         33.3333
+    2    0.56584435         18.3659
+    3    0.62876858          9.2879

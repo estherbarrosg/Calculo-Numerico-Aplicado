@@ -251,6 +251,6 @@ Cada novo carregamento exige apenas o produto $`u = C F`$, que custa cerca de $`
 
 ## 12. Bibliografia específica
 
-- CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. McGraw-Hill. (Capítulo sobre decomposição LU e inversa de matriz.)
-- TREFETHEN, Lloyd N.; BAU, David. *Numerical Linear Algebra*. SIAM, 1997. (Fatoração LU e inversão de matrizes.)
-- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade Prática de Programação: Inversão Matricial por Decomposição LU. Aplicação à Flexibilidade de uma Estrutura de Molas*. Cálculo Numérico Aplicado (ENM0227), 2026.
+- CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. 5. ed. São Paulo: McGraw-Hill, 2008. (Capítulo sobre decomposição LU e inversa de matriz.)
+- TREFETHEN, Lloyd N.; BAU III, David. *Numerical linear algebra*. Philadelphia: SIAM, 1997. (Fatoração LU e inversão de matrizes.)
+- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade Prática de Programação: Inversão Matricial por Decomposição LU. Aplicação à Flexibilidade de uma Estrutura de Molas*. Brasília: UnB, 2026. Material da disciplina Cálculo Numérico Aplicado (ENM0227).

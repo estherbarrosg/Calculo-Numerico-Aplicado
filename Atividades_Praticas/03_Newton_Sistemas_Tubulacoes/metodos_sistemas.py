@@ -86,6 +86,7 @@ def newton_raphson_sistema_2x2(funcoes, jacobiana, chute_x1, chute_x2,
     x1 = chute_x1
     x2 = chute_x2
 
+    # Cada volta resolve J * delta = -F pela regra de Cramer e atualiza (x1, x2)
     for iteracao in range(1, max_iteracoes + 1):
         # Resíduos e Jacobiana na aproximação atual
         f1, f2 = funcoes(x1, x2)

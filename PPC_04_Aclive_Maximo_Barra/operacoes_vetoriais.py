@@ -15,6 +15,7 @@ import math  # sqrt
 
 def produto_escalar(u, v):
     """Produto escalar u . v de dois vetores de mesmo tamanho."""
+    # O produto escalar só existe para vetores do mesmo tamanho
     if len(u) != len(v):
         raise ValueError("Os vetores devem ter o mesmo tamanho.")
     return sum(ui * vi for ui, vi in zip(u, v))

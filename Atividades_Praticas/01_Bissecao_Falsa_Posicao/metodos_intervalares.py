@@ -86,6 +86,7 @@ def metodo_intervalar(funcao, limite_inferior, limite_superior, tolerancia,
     historico = []
     aproximacao_anterior = None  # None = "ainda não existe aproximação anterior"
 
+    # Cada volta escolhe um novo ponto no intervalo e descarta a metade que não contém a raiz
     for iteracao in range(1, max_iteracoes + 1):
         # Nova aproximação da raiz, dentro do intervalo atual
         aproximacao = escolher_ponto(limite_inferior, limite_superior,

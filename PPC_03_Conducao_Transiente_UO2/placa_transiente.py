@@ -36,19 +36,25 @@ def verificar_entradas(n_nos, passo, tempo_final, geracao):
     Interrompe o programa com ValueError se algum dado for inválido. O raise
     mostra uma mensagem clara em vez de deixar o erro aparecer só mais adiante.
     """
+    # Todas as propriedades físicas precisam ser positivas
     for nome, valor in (("condutividade_termica", condutividade_termica),
                         ("massa_especifica", massa_especifica),
                         ("calor_especifico", calor_especifico),
                         ("meia_espessura", meia_espessura),
                         ("coeficiente_conveccao", coeficiente_conveccao)):
+        # Propriedade nula ou negativa não tem sentido físico
         if valor <= 0:
             raise ValueError(f"O parâmetro '{nome}' deve ser positivo.")
+    # O número de nós precisa ser inteiro e pelo menos 3
     if n_nos < 3 or int(n_nos) != n_nos:
         raise ValueError("O número de nós deve ser um inteiro >= 3.")
+    # O passo de tempo precisa ser positivo
     if passo <= 0:
         raise ValueError("O passo de tempo deve ser positivo.")
+    # O tempo total precisa conter pelo menos um passo
     if tempo_final < passo:
         raise ValueError("O tempo total não pode ser menor que o passo de tempo.")
+    # Geração interna negativa (sumidouro) não faz parte do problema
     if geracao < 0:
         raise ValueError("A geração interna não pode ser negativa.")
 
@@ -123,6 +129,7 @@ def simular(geracao, temperatura_inicial_uniforme, n_nos, passo, tempo_final):
 
     temperaturas = [temperatura_inicial_uniforme] * n_nos
     historico = [temperaturas[:]]
+    # Cada passo de tempo resolve um sistema tridiagonal com a mesma matriz já fatorada
     for _ in range(numero_de_passos):
         b = montar_termos_independentes(temperaturas, fourier_malha, biot_malha, geracao, passo)
         temperaturas = thomas_resolver(e_lu, f_lu, g, b)

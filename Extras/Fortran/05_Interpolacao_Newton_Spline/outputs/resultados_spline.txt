@@ -1,0 +1,15 @@
+Spline cubica natural pelos pontos (3;2,5) (4,5;1) (7;2,5) (9;0,5)
+Derivadas segundas nos nos (M_i):
+  M0  (x =   3.00):   0.00000000
+  M1  (x =   4.50):   1.67908745
+  M2  (x =   7.00):  -1.53307985
+  M3  (x =   9.00):   0.00000000
+s(  5.00) =    1.10288973
+Verificacao nos nos: s(x_i) - y_i
+  no 0:    0.000E+00
+  no 1:   -1.110E-16
+  no 2:   -4.441E-16
+  no 3:    0.000E+00
+Continuidade de s' nos nos interiores (esquerda, direita):
+  no 1:   -0.16045627  -0.16045627
+  no 2:    0.02205323   0.02205323

@@ -76,6 +76,7 @@ def calcular_validacao_sem_geracao():
                                           passo_de_tempo, tempo_total)
     autovalores = raizes_autovalores(biot_da_placa, numero_de_termos_serie)
     erros_por_passo = [None]   # t = 0 não tem solução exata
+    # Erro máximo da malha em cada passo de tempo, contra a solução exata em série
     for i in range(1, len(tempos)):
         exata = temperatura_exata(posicoes, tempos[i], temperatura_inicial_validacao, autovalores)
         erros_por_passo.append(erro_maximo(historico[i], exata))
@@ -118,6 +119,7 @@ def analise_sem_geracao(posicoes, tempos, autovalores, erros_por_passo):
               f"Erro máximo em t > 0: {maior_erro:.3f} C ({100.0 * maior_erro / salto:.2f}% de T_i - T_inf), em t = {tempo_do_maior:.2f} s",
               f"Erro máximo para t >= {tempo_de_corte_erro:g} s: {erro_apos_corte:.4f} C",
               "", f"{'t [s]':>8} | {'Fo placa':>9} | {'erro máx [C]':>13}", "-" * 38]
+    # Uma linha da tabela de erros por instante (com o número de Fourier correspondente)
     for tempo in instantes_tabela_erro:
         i = indice_do_tempo(tempo, passo_de_tempo)
         fourier_placa = difusividade_termica * tempos[i] / meia_espessura ** 2
@@ -153,6 +155,7 @@ def analise_refinamento(autovalores):
               "=" * 78, f"{'fator f':>8} | {'N':>4} | {'dt [s]':>9} | {'erro máx [C]':>13} | {'erro anterior / erro':>20}",
               "-" * 66]
     erro_anterior = None
+    # Refina espaço e tempo juntos: o número de intervalos é multiplicado pelo fator e o passo é dividido pelo fator ao quadrado
     for fator in fatores_de_refinamento:
         n_nos = (numero_de_nos - 1) * fator + 1
         passo = passo_de_tempo / fator ** 2
@@ -170,6 +173,7 @@ def analise_ordens(autovalores):
               f"No tempo (N = {nos_para_ordem_no_tempo} fixo): dt cai à metade",
               f"{'dt [s]':>9} | {'erro máx [C]':>13} | {'erro anterior / erro':>20}", "-" * 50]
     erro_anterior = None
+    # Ordem no tempo: diminui o passo com a malha fixa e compara erros sucessivos
     for passo in passos_para_ordem_no_tempo:
         erro = erro_da_simulacao(nos_para_ordem_no_tempo, passo, autovalores)
         razao = f"{erro_anterior / erro:>20.2f}" if erro_anterior is not None else f"{'-':>20}"
@@ -178,6 +182,7 @@ def analise_ordens(autovalores):
     linhas += ["", f"No espaço (dt = {passo_para_ordem_no_espaco:g} s fixo): dx cai à metade",
                f"{'N':>9} | {'erro máx [C]':>13} | {'erro anterior / erro':>20}", "-" * 50]
     erro_anterior = None
+    # Ordem no espaço: refina a malha com o passo fixo e compara erros sucessivos
     for n_nos in nos_para_ordem_no_espaco:
         erro = erro_da_simulacao(n_nos, passo_para_ordem_no_espaco, autovalores)
         razao = f"{erro_anterior / erro:>20.2f}" if erro_anterior is not None else f"{'-':>20}"
@@ -195,6 +200,7 @@ def analise_caso_principal(posicoes, tempos, historico):
 
     linhas = ["", "=" * 78, f"CASO PRINCIPAL - com geração, malha N = {numero_de_nos}, dt = {passo_de_tempo} s", "=" * 78,
               f"{'t [s]':>8} | {'T_centro [C]':>13} | {'T_superfície [C]':>17} | {'T_centro / T_perm':>18}", "-" * 66]
+    # Uma linha da tabela por instante: centro, superfície e diferença entre eles
     for tempo in instantes_tabela_resultado:
         i = indice_do_tempo(tempo, passo_de_tempo)
         linhas.append(f"{tempos[i]:>8.1f} | {centro[i]:>13.3f} | {superficie[i]:>17.3f} | "
@@ -203,8 +209,11 @@ def analise_caso_principal(posicoes, tempos, historico):
                   f"gradiente centro-superfície = {centro[-1] - superficie[-1]:.2f} C")
 
     linhas += ["", "Tempo para T_centro completar uma fração da subida até o regime permanente (primeiro passo que atinge):"]
+    # Para cada fração da subida total de temperatura (63,2%, 95% e 99%),
     for fracao in fracoes_do_degrau:
+        # percorre a evolução do centro no tempo
         for tempo, temperatura in zip(tempos, centro):
+            # até a primeira vez que a subida alcança essa fração
             if temperatura - temperatura_inicial >= fracao * subida_total:
                 linhas.append(f"  {100.0 * fracao:>5.1f}% da subida: t = {tempo:.1f} s")
                 break
@@ -233,5 +242,6 @@ def main():
         arquivo.write(texto + "\n")
 
 
+# Roda main() só quando o arquivo é executado diretamente (não quando é importado)
 if __name__ == "__main__":
     main()

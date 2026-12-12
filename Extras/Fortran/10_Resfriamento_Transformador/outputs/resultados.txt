@@ -1,0 +1,20 @@
+Resfriamento de um transformador: regressao + RK4 + trapezio/Simpson
+
+1) Regressao Q = a0 + a1 dT do ensaio
+   a0 =     8.6071 W
+   a1 = hA =    29.9268 W/K
+   r2 =   0.999275
+   k = 60 hA/mc =   0.039902 1/min
+
+2) RK4 com h = 1 min
+   T(1 min)  =    92.261827 C
+   T(60 min) =    31.387561 C
+   exata     =    31.387560 C
+   erro      =   3.3400E-07 C
+
+3) Energia liberada na primeira hora
+   trapezio =     2862939.64 J
+   Simpson  =     2862559.88 J
+   balanco  =     2862559.77 J
+   temperatura media (Simpson) =    51.5700 C
+   media exata =    51.5700 C

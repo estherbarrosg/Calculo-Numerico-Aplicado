@@ -105,6 +105,7 @@ def varrer_vazoes(vazoes):
         lista de tuplas (Q, Hc, iterações)
     """
     resultados = []
+    # Resolve a profundidade crítica para cada vazão da varredura
     for vazao in vazoes:
         raiz, historico, convergiu = resolver_vazao(
             vazao, largura_fundo_canal, inclinacao_lateral_canal,
@@ -127,6 +128,7 @@ def formatar_tabela_iteracoes(historico):
                  f"{'f(H3)':>11} | {'Erro':>10}")
     linhas = [cabecalho, "-" * len(cabecalho)]
 
+    # Uma linha da tabela por iteração registrada no histórico
     for k, h0, h1, h2, h3, f_h3, erro in historico:
         # Mostra só a parte real das aproximações (nesta execução são reais)
         linhas.append(f"{k:3d} | {h0.real:9.6f} | {h1.real:9.6f} | {h2.real:9.6f} | "
@@ -150,12 +152,14 @@ def validar_polinomio():
     linhas = [f"{'Coef.':>5} | {'Enunciado':>12} | {'Calculado':>12} | {'Diferença':>10}",
               "-" * 50]
     maior_diferenca_coeficientes = 0.0
+    # Compara cada coeficiente do polinômio com o valor dado no enunciado
     for nome, de_referencia, calculado in zip(nomes, coeficientes_enunciado, coeficientes):
         diferenca = abs(calculado - de_referencia)
         maior_diferenca_coeficientes = max(maior_diferenca_coeficientes, diferenca)
         linhas.append(f"{nome:>5} | {de_referencia:12.5f} | {calculado:12.5f} | {diferenca:10.2e}")
 
     maior_diferenca_forma = 0.0
+    # Confere que o polinômio expandido e a equação original dão o mesmo valor em várias profundidades
     for profundidade in profundidades_conferencia:
         expandida = funcao_polinomial(profundidade, vazao_teste, largura_fundo_canal,
                                       inclinacao_lateral_canal, aceleracao_gravidade)
@@ -200,13 +204,16 @@ def formatar_chutes_alternativos():
     linhas = [cabecalho, "-" * len(cabecalho)]
 
     todos_os_chutes = [chute_inicial] + chutes_alternativos
+    # Roda Müller a partir de cada trio de chutes para testar a sensibilidade ao chute inicial
     for chute0, chute1, chute2 in todos_os_chutes:
         raiz, historico, convergiu = resolver_vazao(
             vazao_teste, largura_fundo_canal, inclinacao_lateral_canal,
             aceleracao_gravidade, chute0, chute1, chute2)
         raiz_texto = f"{raiz.real:+.6f} {raiz.imag:+.6f}i"
+        # Classifica a raiz obtida: sem convergência, fisicamente admissível ou descartada
         if not convergiu:
             admissivel = "não convergiu"
+        # Raiz real e positiva: é uma profundidade possível
         elif raiz_admissivel(raiz):
             admissivel = "sim"
         else:
@@ -260,6 +267,7 @@ def main():
     relatorio.extend(formatar_tabela_iteracoes(historico))
     relatorio.append("")
 
+    # Convergiu: confere a raiz pelo número de Froude, que deve ser 1 no escoamento crítico
     if convergiu:
         profundidade_critica = raiz.real
         fr2 = froude_ao_quadrado(profundidade_critica, vazao_teste, largura_fundo_canal,
@@ -283,6 +291,7 @@ def main():
     relatorio.extend(["", "PROFUNDIDADE CRÍTICA PARA DIFERENTES VAZÕES", ""])
     relatorio.append(f"{'Q (m^3/s)':>10} | {'Hc (m)':>10} | {'Iterações':>9}")
     relatorio.append("-" * 36)
+    # Uma linha da tabela por vazão da varredura
     for vazao, profundidade, n_iteracoes in varredura:
         relatorio.append(f"{vazao:10.1f} | {profundidade:10.6f} | {n_iteracoes:9d}")
 
@@ -292,6 +301,7 @@ def main():
 
     # Arquivo de duas colunas (Q e Hc) pedido no enunciado
     linhas_dados = ["# Q(m^3/s)  Hc(m)"]
+    # Grava os pares (vazão, profundidade crítica) para o gráfico
     for vazao, profundidade, n_iteracoes in varredura:
         linhas_dados.append(f"{vazao:9.1f}  {profundidade:.6f}")
     salvar_texto("hc_vs_q.txt", "\n".join(linhas_dados))

@@ -47,6 +47,7 @@ def desenhar_comparacao(ax, casos, tempo_maximo):
     Desenha, para cada caso (St, Re_s), a curva exata (linha) e o RK4 (marcadores).
     `casos` é uma lista de tuplas (St, Re_s, rótulo).
     """
+    # Uma curva RK4 e a solução exata por caso (St, Re)
     for cor, (stokes, reynolds, rotulo) in zip(CORES, casos):
         tempos, velocidades = resolver_caso(stokes, reynolds, passo_base, tempo_maximo)
         exata = [solucao_exata(t, stokes, reynolds) for t in tempos]
@@ -78,6 +79,7 @@ def figura_refinamento(pasta_de_saida):
     for cor, reynolds, rotulo in [(CORES[0], 0.0, r"Re$_s$ = 0 (Stokes)"),
                                   (CORES[1], reynolds_refinamento, f"Re$_s$ = {reynolds_refinamento:g} (Oseen)")]:
         erros = []
+        # Erro máximo para cada passo h, para ver a inclinação 4 no gráfico log-log
         for passo in passos_refinamento:
             tempos, velocidades = resolver_caso(stokes_refinamento, reynolds, passo, tempo_final_refinamento)
             erros.append(erro_maximo(tempos, velocidades, stokes_refinamento, reynolds))
@@ -100,6 +102,7 @@ def figura_refinamento(pasta_de_saida):
     ax_estab.plot(tempos_exata, [solucao_exata(t, stokes_estabilidade, 0.0) for t in tempos_exata],
                   color="black", linewidth=1.5, label="exata")
     passos_mostrados = [0.05, 0.25, 0.3]   # h/St = 0,5 (preciso), 2,5 (estável, impreciso) e 3 (instável)
+    # Trajetórias com passos cada vez maiores, para mostrar quando o RK4 fica instável
     for cor, passo in zip(CORES, passos_mostrados):
         tempos, velocidades = resolver_caso(stokes_estabilidade, 0.0, passo, tempo_final_estabilidade)
         ax_estab.plot(tempos, velocidades, "o-", color=cor, linewidth=ESPESSURA_LINHA, markersize=5,
@@ -124,6 +127,7 @@ def figura_oseen(pasta_de_saida):
     ax_curvas.grid(alpha=0.3)
     ax_curvas.legend(loc="lower right")
 
+    # Erro do RK4 contra a solução de Oseen, um Reynolds por curva
     for cor, reynolds in zip(CORES, reynolds_oseen):
         tempos, velocidades = resolver_caso(stokes_oseen, reynolds, passo_base, tempo_final)
         erros = [abs(v - solucao_exata(t, stokes_oseen, reynolds)) for t, v in zip(tempos, velocidades)]
@@ -140,10 +144,12 @@ def figura_desvio(pasta_de_saida):
     """Item 5: v*(t*) para vários Re_s e desvio relativo a Stokes."""
     figura, (ax_curvas, ax_desvio) = plt.subplots(1, 2, figsize=(12, 4.8))
     _, velocidades_stokes = resolver_caso(stokes_oseen, 0.0, passo_base, tempo_final)
+    # Uma curva de velocidade por Reynolds, comparada com o caso de Stokes
     for cor, reynolds in zip(CORES, reynolds_comparacao):
         tempos, velocidades = resolver_caso(stokes_oseen, reynolds, passo_base, tempo_final)
         rotulo = r"Re$_s$ = 0 (Stokes)" if reynolds == 0.0 else f"Re$_s$ = {reynolds:g}"
         ax_curvas.plot(tempos, velocidades, color=cor, linewidth=ESPESSURA_LINHA, label=rotulo)
+        # Para Re > 0 calcula o desvio percentual em relação à curva de Stokes (Re = 0)
         if reynolds > 0.0:
             desvios = [100.0 * (v - vs) / vs if vs > 0.0 else 0.0
                        for v, vs in zip(velocidades, velocidades_stokes)]
@@ -174,5 +180,6 @@ def main():
     figura_desvio(pasta_de_saida)
 
 
+# Roda main() só quando o arquivo é executado diretamente (não quando é importado)
 if __name__ == "__main__":
     main()

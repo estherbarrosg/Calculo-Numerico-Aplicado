@@ -6,6 +6,10 @@
 
 O combustível de um reator nuclear é modelado como uma **meia placa** de UO₂ ($`0 \le x \le L`$) com geração interna de energia $`\dot q`$ (fissão). O centro ($`x = 0`$) é adiabático por simetria, e a superfície ($`x = L`$) é resfriada por convecção. A temperatura começa uniforme e o programa calcula como ela evolui até o regime permanente.
 
+![Esquema da meia placa de UO2 com simetria no centro e convecção na superfície](docs/esquema_placa_uo2.png)
+
+*Figura 1: meia placa de combustível modelada ($`0 \le x \le L`$), com simetria no centro, convecção para o refrigerante na superfície e geração interna uniforme. Os pontos são os 21 nós da malha.*
+
 O programa:
 
 1. resolve o caso **sem geração** ($`\dot q = 0`$) e valida o código contra a **solução exata por séries** (item 1 do enunciado);
@@ -107,7 +111,8 @@ PPC_03_Conducao_Transiente_UO2/
 ├── solucoes_analiticas.py       Série exata (q = 0) e solução em regime permanente; só para validar
 ├── graficos.py                  Gera as figuras e a animação de outputs/ (usa matplotlib)
 ├── docs/
-│   └── APC3_Esther_Barros_Gomes.pdf   Parte teórica (APC3) resolvida
+│   ├── APC3_Esther_Barros_Gomes.pdf   Parte teórica (APC3) resolvida
+│   └── esquema_placa_uo2.png          Esquema do problema (Figura 1 deste README)
 └── outputs/
     ├── resultados.txt                 Relatório gerado pelo main.py
     ├── validacao_sem_geracao.png      Perfis numéricos x exatos e erro no tempo (q = 0)
@@ -325,8 +330,8 @@ Duas limitações do modelo, relevantes para a aplicação: (i) a pastilha real 
 ## 12. Bibliografia específica
 
 - CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. 5. ed. São Paulo: McGraw-Hill, 2008. (Sistemas lineares, decomposição $`LU`$ e sistemas tridiagonais; equações diferenciais parciais parabólicas.)
+- GONTIJO, Rafael Gabler. *Atividade e Programa para Casa #3*. Brasília: Universidade de Brasília, Departamento de Engenharia Mecânica, 7 maio 2026. Material da disciplina Cálculo Numérico Aplicado (ENM0227).
 - INCROPERA, Frank P. et al. *Fundamentos de transferência de calor e de massa*. 6. ed. Rio de Janeiro: LTC, 2008. (Condução transiente em parede plana com convecção; soluções por séries e números de Biot e Fourier.)
-- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. GONTIJO, Rafael Gabler. *Atividade e Programa para casa #3*. Cálculo Numérico Aplicado (ENM0227), 7 mai. 2026.
-- [1] BRIGHAM YOUNG UNIVERSITY. *CHE 612, Homework 6* (inverno de 2024). Disponível em: <https://www.et.byu.edu/~mjm82/che612/Winter2024/Homework/Homework_6.pdf>.
-- [2] MIT OPENCOURSEWARE. *22.39 Integration of Reactor Design, Operations and Safety, Fall 2006, Homework 1*. Disponível em: <https://ocw.mit.edu/courses/22-39-integration-of-reactor-design-operations-and-safety-fall-2006/72d69b2a95ed4c1a51adfd4833337468_hw1.pdf>.
-- [3] U.S. NUCLEAR REGULATORY COMMISSION. Avaliação do código de desempenho de combustível FAST (PNNL), documento ML20099A089. Disponível em: <https://www.nrc.gov/docs/ML2009/ML20099A089.pdf>.
+- [1] BRIGHAM YOUNG UNIVERSITY. *CHE 612: homework 6*. Provo: BYU, 2024. Disponível em: <https://www.et.byu.edu/~mjm82/che612/Winter2024/Homework/Homework_6.pdf>.
+- [2] MASSACHUSETTS INSTITUTE OF TECHNOLOGY. *22.39 Integration of reactor design, operations, and safety: homework 1*. Cambridge: MIT OpenCourseWare, 2006. Disponível em: <https://ocw.mit.edu/courses/22-39-integration-of-reactor-design-operations-and-safety-fall-2006/72d69b2a95ed4c1a51adfd4833337468_hw1.pdf>. Acesso em: 10 dez. 2026.
+- [3] PORTER, I. E. et al. *FAST-1.0: integral assessment*. Richland: Pacific Northwest National Laboratory, 2020. Relatório PNNL-29727. Disponível em: <https://www.nrc.gov/docs/ML2009/ML20099A089.pdf>. Acesso em: 10 dez. 2026.

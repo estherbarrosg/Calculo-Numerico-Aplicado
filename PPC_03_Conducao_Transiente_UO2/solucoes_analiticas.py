@@ -53,18 +53,22 @@ def raizes_autovalores(biot, n_termos):
         return lambda_n * math.sin(lambda_n) - biot * math.cos(lambda_n)
 
     raizes = []
+    # Cada autovalor fica num intervalo conhecido (n pi, n pi + pi/2): acha um por vez
     for n in range(n_termos):
         limite_inferior = n * math.pi + margem_do_intervalo
         limite_superior = n * math.pi + math.pi / 2.0 - margem_do_intervalo
         f_inferior = funcao(limite_inferior)
+        # Bisseção dentro do intervalo do autovalor n
         for _ in range(max_iteracoes_bissecao):
             ponto_medio = 0.5 * (limite_inferior + limite_superior)
             f_medio = funcao(ponto_medio)
+            # A raiz está na metade em que a função muda de sinal
             if f_inferior * f_medio <= 0.0:
                 limite_superior = ponto_medio
             else:
                 limite_inferior = ponto_medio
                 f_inferior = f_medio
+            # Para quando o intervalo ficou menor que a tolerância
             if limite_superior - limite_inferior < tolerancia_da_raiz:
                 break
         raizes.append(0.5 * (limite_inferior + limite_superior))
@@ -89,8 +93,10 @@ def temperatura_exata(posicoes, tempo, temperatura_inicial_uniforme, autovalores
     coeficientes = [4.0 * math.sin(l) / (2.0 * l + math.sin(2.0 * l)) for l in autovalores]
 
     temperaturas = []
+    # Temperatura em cada posição da malha
     for x in posicoes:
         soma = 0.0
+        # Soma os termos da série de autofunções (cossenos com decaimento exponencial)
         for coeficiente, lambda_n in zip(coeficientes, autovalores):
             soma += coeficiente * math.cos(lambda_n * x / meia_espessura) * math.exp(-lambda_n ** 2 * fourier)
         temperaturas.append(temperatura_fluido + soma * (temperatura_inicial_uniforme - temperatura_fluido))

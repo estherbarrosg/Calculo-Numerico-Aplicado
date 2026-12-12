@@ -95,6 +95,7 @@ def funcao_polinomial(profundidade, vazao, largura_fundo, inclinacao_lateral, gr
         f(H)
     """
     resultado = 0.0
+    # Método de Horner: avalia o polinômio do coeficiente de maior grau para o de menor
     for coeficiente in coeficientes_polinomio(vazao, largura_fundo,
                                               inclinacao_lateral, gravidade):
         resultado = resultado * profundidade + coeficiente

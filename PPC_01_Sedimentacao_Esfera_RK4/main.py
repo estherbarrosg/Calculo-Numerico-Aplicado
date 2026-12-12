@@ -88,8 +88,10 @@ def solucao_exata(tempo, stokes, reynolds):
 def erro_maximo(lista_tempos, lista_velocidades, stokes, reynolds):
     """Maior |v_numérica - v_exata| entre todos os instantes da simulação."""
     maior_erro = 0.0
+    # Compara cada ponto da trajetória numérica com a solução exata
     for tempo, velocidade in zip(lista_tempos, lista_velocidades):
         erro = abs(velocidade - solucao_exata(tempo, stokes, reynolds))
+        # Guarda o maior erro encontrado até agora
         if erro > maior_erro:
             maior_erro = erro
     return maior_erro
@@ -105,7 +107,9 @@ def ordens_observadas(passos, erros):
 
 def tempo_de_relaxacao(lista_tempos, lista_velocidades, velocidade_terminal):
     """Primeiro instante em que v* alcança fracao_terminal * v_inf."""
+    # Percorre a trajetória até a velocidade atingir a fração pedida da velocidade terminal
     for tempo, velocidade in zip(lista_tempos, lista_velocidades):
+        # Primeiro instante em que a fração foi atingida
         if velocidade >= fracao_terminal * velocidade_terminal:
             return tempo
     return float("nan")   # não alcançou dentro do tempo simulado
@@ -121,6 +125,7 @@ def analise_stokes():
               "=" * 78,
               f"{'St':>6} | {'v*(t*=St) RK4':>14} | {'1 - 1/e':>10} | {'erro máx |RK4 - exata|':>24}",
               "-" * 78]
+    # Resolve o caso de Stokes (Re = 0) para cada número de Stokes
     for stokes in numeros_stokes:
         tempos, velocidades = resolver_caso(stokes, 0.0, passo_base, tempo_final)
         # v* em t* = St é 1 - exp(-1); o valor numérico é o do instante mais próximo
@@ -136,10 +141,12 @@ def analise_refinamento(stokes, reynolds, rotulo):
               f"{'h':>10} | {'h/St':>8} | {'erro máx':>12} | {'ordem observada':>16}",
               "-" * 56]
     erros = []
+    # Erro máximo para cada passo h (refinamento)
     for passo in passos_refinamento:
         tempos, velocidades = resolver_caso(stokes, reynolds, passo, tempo_final_refinamento)
         erros.append(erro_maximo(tempos, velocidades, stokes, reynolds))
     ordens = ordens_observadas(passos_refinamento, erros)
+    # Uma linha por passo; a ordem observada compara o erro com o do passo anterior
     for i, passo in enumerate(passos_refinamento):
         ordem = f"{ordens[i - 1]:>16.2f}" if i > 0 else f"{'-':>16}"
         linhas.append(f"{passo:>10.6f} | {passo / stokes:>8.4f} | {erros[i]:>12.3e} | {ordem}")
@@ -153,6 +160,7 @@ def analise_estabilidade():
               f"{'h':>8} | {'h/St':>6} | {'v*(tf) RK4':>14} | {'v*(tf) exata':>13} | {'erro máx':>12} | situação",
               "-" * 78]
     exata_final = solucao_exata(tempo_final_estabilidade, stokes_estabilidade, 0.0)
+    # Roda passos cada vez maiores para achar o limite de estabilidade do RK4
     for passo in passos_estabilidade:
         tempos, velocidades = resolver_caso(stokes_estabilidade, 0.0, passo, tempo_final_estabilidade)
         razao = passo / stokes_estabilidade
@@ -169,6 +177,7 @@ def analise_oseen():
               "=" * 78,
               f"{'Re_s':>6} | {'v_inf (eq. 11)':>14} | {'v*(tf) RK4':>12} | {'erro máx |RK4 - Riccati|':>25}",
               "-" * 78]
+    # Velocidade terminal de Oseen comparada com a numérica, para cada Reynolds
     for reynolds in reynolds_oseen:
         tempos, velocidades = resolver_caso(stokes_oseen, reynolds, passo_base, tempo_final)
         linhas.append(f"{reynolds:>6g} | {velocidade_terminal_oseen(reynolds):>14.8f} | "
@@ -177,9 +186,11 @@ def analise_oseen():
     linhas += ["", f"Velocidade v*(t*) em instantes selecionados (St = {stokes_oseen:g}); cada célula: RK4 / Riccati",
                f"{'Re_s':>6} | " + " | ".join(f"{'t*=' + format(t, 'g'):>19}" for t in tempos_amostra),
                "-" * 78]
+    # Para cada Reynolds, compara RK4 e solução exata em alguns instantes
     for reynolds in reynolds_oseen:
         tempos, velocidades = resolver_caso(stokes_oseen, reynolds, passo_base, tempo_final)
         celulas = []
+        # Um par (numérico/exato) por instante amostrado
         for tempo in tempos_amostra:
             indice = round(tempo / passo_base)
             celulas.append(f"{velocidades[indice]:.6f}/{solucao_exata(tempo, stokes_oseen, reynolds):.6f}")
@@ -187,6 +198,7 @@ def analise_oseen():
 
     linhas += ["", f"Validação para outros St (Re_s = 1, h = {passo_base}):",
                f"{'St':>6} | {'erro máx |RK4 - Riccati|':>25}", "-" * 36]
+    # Erro máximo do RK4 para vários números de Stokes, com Re = 1
     for stokes in stokes_varridos_oseen:
         tempos, velocidades = resolver_caso(stokes, 1.0, passo_base, tempo_final)
         linhas.append(f"{stokes:>6g} | {erro_maximo(tempos, velocidades, stokes, 1.0):>25.3e}")
@@ -201,8 +213,10 @@ def analise_solucao_analitica():
     linhas = ["", "Conferência da solução analítica: resíduo |dv/dt (dif. central) - f(t, v)|",
               f"{'St':>6} | {'Re_s':>6} | {'resíduo máx (t* = 0,1 a 5)':>28}", "-" * 46]
     instantes = [0.1, 0.5, 1.0, 2.0, 5.0]
+    # Confere a solução analítica (Riccati) em vários casos (St, Re)
     for stokes, reynolds in [(1.0, 0.1), (1.0, 1.0), (0.1, 0.5), (2.0, 0.3)]:
         residuo_maximo = 0.0
+        # Derivada por diferença central; o resíduo mede o quanto ela deixa de satisfazer a EDO
         for tempo in instantes:
             derivada_numerica = (solucao_exata(tempo + epsilon_residuo, stokes, reynolds)
                                  - solucao_exata(tempo - epsilon_residuo, stokes, reynolds)) / (2.0 * epsilon_residuo)
@@ -223,11 +237,13 @@ def analise_desvio():
               + " | ".join(f"{'desvio em t*=' + format(t, 'g'):>17}" for t in instantes_desvio),
               "-" * 98]
     _, velocidades_stokes = resolver_caso(stokes_oseen, 0.0, passo_base, tempo_final)
+    # Desvio percentual em relação ao caso de Stokes, para cada Reynolds
     for reynolds in reynolds_comparacao:
         tempos, velocidades = resolver_caso(stokes_oseen, reynolds, passo_base, tempo_final)
         velocidade_terminal = velocidade_terminal_oseen(reynolds)
         # desvio relativo (v - v_Stokes) / v_Stokes, em %, nos instantes escolhidos
         desvios = []
+        # Desvio em cada instante amostrado
         for tempo in instantes_desvio:
             indice = round(tempo / passo_base)
             desvios.append(100.0 * (velocidades[indice] - velocidades_stokes[indice]) / velocidades_stokes[indice])
@@ -251,6 +267,7 @@ def salvar_dados(pasta_de_saida):
         arquivo.write(f"# v*(t*) por RK4, St = {stokes_oseen:g}, h = {passo_base}\n")
         arquivo.write("# colunas: t*  e  v* para cada Re_s: " +
                       ", ".join(f"{r:g}" for r in reynolds_comparacao) + "\n")
+        # Grava uma linha a cada "intervalo" passos, com a velocidade de todos os casos
         for indice in range(0, len(casos[0]), intervalo):
             colunas = "  ".join(f"{caso[indice]:.8f}" for caso in casos)
             arquivo.write(f"{indice * passo_base:6.2f}  {colunas}\n")
@@ -278,5 +295,6 @@ def main():
     salvar_dados(pasta_de_saida)
 
 
+# Roda main() só quando o arquivo é executado diretamente (não quando é importado)
 if __name__ == "__main__":
     main()

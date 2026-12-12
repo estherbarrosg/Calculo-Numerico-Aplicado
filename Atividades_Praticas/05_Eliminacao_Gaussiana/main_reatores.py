@@ -88,11 +88,13 @@ def main():
     relatorio.extend(formatar_sistema(matriz_A, vetor_b))
 
     relatorio.extend(["", "ELIMINAÇÃO PROGRESSIVA", ""])
+    # Mostra o sistema após zerar cada coluna (etapas da eliminação progressiva)
     for k, linha_pivo, pivo, matriz, vetor in etapas:
         relatorio.append(f"Após zerar a coluna {k} (pivô = {pivo:.4f}):")
         relatorio.extend(formatar_sistema(matriz, vetor))
         relatorio.append("")
 
+    # Pivô nulo: a eliminação ingênua falhou; senão, mostra as concentrações e os resíduos
     if concentracoes is None:
         relatorio.append("ERRO: pivô nulo detectado. A eliminação ingênua falhou.")
     else:
@@ -105,11 +107,13 @@ def main():
 
         relatorio.append("CONCENTRAÇÕES CALCULADAS [mg/m^3]")
         relatorio.append("")
+        # Compara cada concentração calculada com o valor do enunciado
         for i in range(n):
             relatorio.append(f"c{i + 1} = {concentracoes[i]:.4f}   "
                              f"(enunciado: {concentracoes_enunciado[i]:.4f})")
 
         relatorio.extend(["", "VERIFICAÇÃO: RESÍDUO r = A_orig * c - b_orig", ""])
+        # Resíduo de cada equação: |A c - b| na linha i (deve ser da ordem do arredondamento)
         for i in range(n):
             relatorio.append(f"Resíduo na equação {i + 1}: {abs(vetor_residuo[i]):.2e}")
         relatorio.append(f"Resíduo máximo (norma infinito): {norma_infinito(vetor_residuo):.2e}")
@@ -132,6 +136,7 @@ def main():
     solucao_falha, _, _, _ = eliminacao_ingenua(matriz_pivo_nulo, vetor_pivo_nulo, tolerancia_pivo)
     relatorio.extend(["", "LIMITAÇÃO: PIVÔ NULO (questão j)", ""])
     relatorio.extend(formatar_sistema(matriz_pivo_nulo, vetor_pivo_nulo))
+    # Sistema reordenado com zero na posição do pivô: a eliminação ingênua não consegue começar
     if solucao_falha is None:
         relatorio.append("Pivô nulo detectado na coluna 1: a eliminação ingênua foi interrompida.")
 

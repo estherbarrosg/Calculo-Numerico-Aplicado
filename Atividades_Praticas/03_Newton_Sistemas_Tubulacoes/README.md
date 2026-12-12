@@ -248,5 +248,5 @@ Com estimativas de vazões positivas, o método chega sempre à mesma solução 
 
 ## 12. Bibliografia específica
 
-- CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. McGraw-Hill. (Capítulo sobre sistemas de equações não lineares: Newton-Raphson multidimensional.)
-- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade Prática de Programação: Método de Newton-Raphson para Sistemas Não Lineares*. Cálculo Numérico Aplicado (ENM0227), 2026.
+- CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. 5. ed. São Paulo: McGraw-Hill, 2008. (Capítulo sobre sistemas de equações não lineares: Newton-Raphson multidimensional.)
+- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade Prática de Programação: Método de Newton-Raphson para Sistemas Não Lineares*. Brasília: UnB, 2026. Material da disciplina Cálculo Numérico Aplicado (ENM0227).

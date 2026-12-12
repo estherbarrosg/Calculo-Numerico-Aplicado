@@ -1,0 +1,129 @@
+===========================================================================
+QUESTÃO 1 - COEFICIENTES DA CURVA DE RENDIMENTO
+===========================================================================
+Sistema montado (equações na ordem da Tabela 1):
+      coef. a3     coef. a2   coef. a1  coef. a0 |  b (eta)
+         0.0          0.0        0.0      1.0 | 0.000
+      8000.0        400.0       20.0      1.0 | 0.426
+     64000.0       1600.0       40.0      1.0 | 0.767
+    216000.0       3600.0       60.0      1.0 | 0.511
+
+Eliminação progressiva (pivoteamento parcial):
+  Etapa k = 1: linha pivô = 4 | pivô = 2.160000e+05
+  Etapa k = 2: linha pivô = 3 | pivô = 5.333333e+02
+  Etapa k = 3: linha pivô = 3 | pivô = 6.666667e+00
+
+Coeficientes encontrados:
+  a3 = -1.066667e-05
+  a2 = 5.337500e-04
+  a1 = 1.489167e-02
+  a0 = 0.000000e+00
+Norma infinito do resíduo: 2.220e-16
+
+===========================================================================
+QUESTÃO 2 - ARQUIVO curva.dat E DESVIOS
+===========================================================================
+Arquivo 'outputs/curva.dat' gerado com sucesso!
+Q =  0.0 m3/h | medido:   0.00 % | calculado:   0.00 % | desvio: 0.00e+00 p.p.
+Q = 20.0 m3/h | medido:  42.60 % | calculado:  42.60 % | desvio: 5.55e-15 p.p.
+Q = 40.0 m3/h | medido:  76.70 % | calculado:  76.70 % | desvio: 2.22e-14 p.p.
+Q = 60.0 m3/h | medido:  51.10 % | calculado:  51.10 % | desvio: 0.00e+00 p.p.
+Maior desvio observado: 2.22e-14 pontos percentuais
+
+===========================================================================
+QUESTÃO 3 - PONTO DE MELHOR RENDIMENTO (Razão Áurea)
+===========================================================================
+Q_BEP (vazão de melhor rendimento): 43.948288 m3/h
+Rendimento máximo:                  77.994633 %
+Iterações: 38 | Avaliações de eta: 41
+
+===========================================================================
+QUESTÃO 4 - FAIXA DE OPERAÇÃO (Falsa Posição e Bairstow)
+===========================================================================
+(a) Falsa posição - limite inferior da faixa:
+  Intervalo [20.0, 35.0]
+    k |        Q_l |        Q_u |          Q_r |       f(Q_r)
+    1 |  20.000000 |  35.000000 |  28.94697375 |   1.9587e-02
+    2 |  20.000000 |  28.946974 |  28.04170530 |   2.0927e-03
+    3 |  20.000000 |  28.041705 |  27.94613704 |   2.1019e-04
+    4 |  20.000000 |  27.946137 |  27.93654971 |   2.0975e-05
+    5 |  20.000000 |  27.936550 |  27.93559308 |   2.0918e-06
+    6 |  20.000000 |  27.935593 |  27.93549768 |   2.0860e-07
+(a) Falsa posição - limite superior da faixa:
+  Intervalo [45.0, 65.0]
+    k |        Q_l |        Q_u |          Q_r |       f(Q_r)
+    1 |  45.000000 |  65.000000 |  52.37635240 |   1.1158e-01
+    2 |  52.376352 |  65.000000 |  55.74715921 |   4.0949e-02
+    3 |  55.747159 |  65.000000 |  56.83834496 |   1.2116e-02
+    4 |  56.838345 |  65.000000 |  57.14893131 |   3.3539e-03
+    5 |  57.148931 |  65.000000 |  57.23397335 |   9.1119e-04
+    6 |  57.233973 |  65.000000 |  57.25700873 |   2.4629e-04
+    7 |  57.257009 |  65.000000 |  57.26323002 |   6.6478e-05
+    8 |  57.263230 |  65.000000 |  57.26490890 |   1.7937e-05
+    9 |  57.264909 |  65.000000 |  57.26536187 |   4.8392e-06
+   10 |  57.265362 |  65.000000 |  57.26548408 |   1.3055e-06
+   11 |  57.265484 |  65.000000 |  57.26551704 |   3.5221e-07
+Q_inf = 27.9355 m3/h (6 iterações) | Q_sup = 57.2655 m3/h (11 iterações)
+
+(b) Bairstow (r0 = s0 = 0,1) - 6 iterações. Raízes de P(Q) = eta(Q) - 0,60:
+  Q =   -35.1620 m3/h  (real e NEGATIVA -> sem sentido físico (vazão não pode ser negativa))
+  Q =    27.9355 m3/h  (real e positiva -> fisicamente admissível)
+  Q =    57.2655 m3/h  (real e positiva -> fisicamente admissível)
+A faixa aceitável é, portanto, [27.94; 57.27] m3/h.
+
+===========================================================================
+QUESTÃO 5 - PONTO DE OPERAÇÃO (Newton-Raphson e Secante)
+===========================================================================
+(a) Newton-Raphson (Q0 = 30):
+    k |            Q_k |       f(Q_k) |         erro
+    1 |    57.85714286 |  -8.1482e+00 |   2.7857e+01
+    2 |    51.15079365 |  -4.7224e-01 |   6.7063e+00
+    3 |    50.71116098 |  -2.0294e-03 |   4.3963e-01
+    4 |    50.70925532 |  -3.8131e-08 |   1.9057e-03
+    5 |    50.70925528 |   7.1054e-15 |   3.5808e-08
+    6 |    50.70925528 |   0.0000e+00 |   7.1054e-15
+(b) Secante (Q0 = 30, Q1 = 40):
+    k |            Q_k |       f(Q_k) |         erro
+    1 |    53.87755102 |  -3.4793e+00 |   1.3878e+01
+    2 |    50.34782609 |   3.8351e-01 |   3.5297e+00
+    3 |    50.69826838 |   1.1699e-02 |   3.5044e-01
+    4 |    50.70929458 |  -4.1849e-05 |   1.1026e-02
+    5 |    50.70925528 |   4.5341e-09 |   3.9303e-05
+    6 |    50.70925528 |   7.1054e-15 |   4.2578e-09
+
+Newton-Raphson: Q_op = 50.70925528 m3/h em 6 iterações
+Secante:        Q_op = 50.70925528 m3/h em 6 iterações
+Diferença entre os dois métodos: 7.11e-15 m3/h
+
+Vazão de operação (Q_op): 50.7093 m3/h
+Altura de operação (H):   41.7143 m
+Rendimento eta(Q_op):     73.68 %
+Consumo e(Q_op):          0.154285 kWh/m3
+-> Q_op está DENTRO da faixa aceitável.
+-> Q_op está 6.76 m3/h à direita de Q_BEP.
+
+===========================================================================
+QUESTÃO 6 - CONSUMO MÍNIMO (Interpolação Quadrática) E ESTUDO EM H0
+===========================================================================
+(a) H0 = 25 m, tripla inicial (20, 40, 60):
+  Q* = 37.038562 m3/h | e(Q*) = 0.124594 kWh/m3
+  Iterações: 6 | Avaliações de e: 9 | Proteções acionadas: 0
+
+(b) Tabela paramétrica:
+| H0 (m) | Q_op (m3/h)  | eta(Q_op) (%) | Q* (m3/h)  | e(Q*) (kWh/m3)  |
+-----------------------------------------------------------------------
+|   15   |   59.3617    |     53.36     |  34.2436   |    0.087129     |
+|   25   |   50.7093    |     73.68     |  37.0386   |    0.124594     |
+|   35   |   40.2374    |     76.85     |  38.5518   |    0.160934     |
+|   45   |   25.8199    |     55.67     |  39.5115   |    0.196775     |
+-----------------------------------------------------------------------
+
+Comentário 1 - Q* é maior ou menor que Q_BEP?
+  H0 = 15 m: Q* = 34.24 é MENOR que Q_BEP = 43.95
+  H0 = 25 m: Q* = 37.04 é MENOR que Q_BEP = 43.95
+  H0 = 35 m: Q* = 38.55 é MENOR que Q_BEP = 43.95
+  H0 = 45 m: Q* = 39.51 é MENOR que Q_BEP = 43.95
+
+Comentário 2 - Para quais H0 o ponto de operação cai fora da faixa aceitável?
+  H0 = 15 m: Q_op = 59.36 m3/h está FORA de [27.94; 57.27] (eta = 53.36 %)
+  H0 = 45 m: Q_op = 25.82 m3/h está FORA de [27.94; 57.27] (eta = 55.67 %)

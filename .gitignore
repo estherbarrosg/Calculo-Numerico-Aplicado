@@ -7,3 +7,20 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Executáveis e arquivos intermediários do gfortran (Extras/Fortran)
+*.exe
+*.o
+*.mod
+a.out
+Extras/Fortran/*/razao_aurea
+Extras/Fortran/*/gradiente_conjugado
+Extras/Fortran/*/simplex
+Extras/Fortran/*/regressao
+Extras/Fortran/*/newton_diferencas
+Extras/Fortran/*/spline_cubica
+Extras/Fortran/*/integracao
+Extras/Fortran/*/rk4_resfriamento
+Extras/Fortran/*/rk4_massa_mola
+Extras/Fortran/*/liebmann
+Extras/Fortran/*/transformador

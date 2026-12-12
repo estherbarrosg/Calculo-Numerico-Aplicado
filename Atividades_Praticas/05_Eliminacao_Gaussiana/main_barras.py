@@ -88,6 +88,7 @@ def resumir_execucao(titulo, solucao, etapas, mult_div, soma_sub,
         lista de strings
     """
     linhas = [titulo]
+    # Eliminação interrompida (pivô nulo): não há solução para mostrar
     if solucao is None:
         linhas.append("  Pivô nulo ou desprezível detectado: o sistema não pode ser resolvido.")
         return linhas
@@ -135,6 +136,7 @@ def secao_parte1():
         f"{'dF (dp_y)':>10} | {'dF (dp_x)':>10}",
         "-" * 86,
     ]
+    # Resolve o sistema 2x2 para cada configuração de ângulos e compara os dois métodos
     for nome, theta1, theta2 in configuracoes_angulares:
         matriz = montar_matriz_2x2(theta1, theta2)
         vetor_b = produto_matriz_vetor(matriz, forcas_referencia_2x2)
@@ -161,6 +163,7 @@ def secao_parte1():
 def secao_cenarios():
     """Parte 2: cenários A e C no sistema 5x5, eliminação ingênua x pivoteamento."""
     linhas = ["PARTE 2 - SISTEMA 5x5: ELIMINAÇÃO INGÊNUA x PIVOTEAMENTO PARCIAL", ""]
+    # Repete a análise do sistema 5x5 em cada cenário de ângulos
     for nome, theta1, theta2 in cenarios_5x5:
         matriz = montar_matriz_5x5(theta1, theta2, angulo_phi)
         vetor_b = produto_matriz_vetor(matriz, forcas_referencia_5x5)
@@ -184,6 +187,7 @@ def secao_cenarios():
                                        forcas_referencia_5x5))
         linhas.append("")
         linhas.append("Etapas do pivoteamento (k, linha pivô p, pivô após a troca):")
+        # Mostra o sistema após cada etapa da eliminação (coluna k e linha pivô p escolhida)
         for k, linha_pivo, pivo, matriz_etapa, vetor_etapa in etapas:
             linhas.append(f"  k = {k} | p = {linha_pivo} | pivô = {pivo:.8f}")
             linhas.extend("  " + linha for linha in formatar_sistema(matriz_etapa, vetor_etapa))
@@ -199,9 +203,11 @@ def secao_precisao_reduzida():
         f"{'Cenário':<20} | {'Algarismos':>10} | {'Erro ingênua (N)':>17} | {'Erro pivoteamento (N)':>22}",
         "-" * 79,
     ]
+    # Para cada cenário, compara os métodos com poucos algarismos significativos
     for nome, theta1, theta2 in cenarios_5x5:
         matriz = montar_matriz_5x5(theta1, theta2, angulo_phi)
         vetor_b = produto_matriz_vetor(matriz, forcas_referencia_5x5)
+        # Reduz a precisão aos poucos para ver quando a eliminação ingênua começa a errar
         for algarismos in precisoes_reduzidas:
             solucao_ingenua = eliminacao_ingenua(matriz, vetor_b, tolerancia_pivo, algarismos)[0]
             solucao_pivo = eliminacao_pivoteamento_parcial(
@@ -222,6 +228,7 @@ def secao_sensibilidade():
         f"{'Cenário':<20} | {'||db||':>8} | {'||dF|| (b2, pedido)':>20} | {'||dF|| (b1, extra)':>19}",
         "-" * 76,
     ]
+    # Calcula a sensibilidade (número de condição) da matriz de cada cenário
     for nome, theta1, theta2 in cenarios_5x5:
         matriz = montar_matriz_5x5(theta1, theta2, angulo_phi)
         vetor_b = produto_matriz_vetor(matriz, forcas_referencia_5x5)
@@ -241,6 +248,7 @@ def secao_singular():
     solucao, etapas, _, _ = eliminacao_pivoteamento_parcial(matriz, vetor_b, tolerancia_pivo)
 
     linhas = [f"CASO LIMITE: theta1 = theta2 = {theta} graus (questão f)", ""]
+    # Colunas idênticas tornam a matriz singular: a eliminação para no pivô nulo
     if solucao is None:
         linhas.append("Pivô nulo detectado: as colunas 1 e 2 da matriz são idênticas, a matriz é "
                       "singular e a eliminação foi interrompida.")

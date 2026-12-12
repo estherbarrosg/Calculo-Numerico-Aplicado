@@ -1,0 +1,21 @@
+Equilibrio de tres molas em serie: minimo de Pi(x) = 1/2 xKx - fx
+Matriz de rigidez K [N/mm]:
+    55.000    -5.000     0.000
+    -5.000     7.000    -2.000
+     0.000    -2.000     2.000
+Forcas f [N]:      0.000     0.000    10.000
+Solucao exata x [mm]:     0.200000    2.200000    7.200000
+
+Metodo 1: aclive maximo (beta = 0)
+  iteracoes            =    229
+  x [mm]               =     0.200000    2.200000    7.200000
+  max |x - x_exato|    =    6.751E-09
+  energia potencial Pi =   -36.000000 N mm
+
+Metodo 2: gradiente conjugado (Fletcher-Reeves)
+  iteracoes            =      3
+  x [mm]               =     0.200000    2.200000    7.200000
+  max |x - x_exato|    =    0.000E+00
+  energia potencial Pi =   -36.000000 N mm
+
+Razao entre as iteracoes (aclive / conjugado) =     76.3

@@ -38,6 +38,7 @@ def main():
     amplificacoes_verticais = []
     amplificacoes_horizontais = []
 
+    # Uma curva de sensibilidade por configuração de ângulos das barras
     for nome, theta1, theta2 in configuracoes_angulares:
         matriz = montar_matriz_2x2(theta1, theta2)
         vetor_b = produto_matriz_vetor(matriz, forcas_referencia_2x2)
@@ -74,5 +75,6 @@ def main():
     print("Figura salva em outputs/: sensibilidade_2x2.png")
 
 
+# Roda main() só quando o arquivo é executado diretamente (não quando é importado)
 if __name__ == "__main__":
     main()

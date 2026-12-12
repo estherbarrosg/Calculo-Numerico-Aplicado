@@ -54,6 +54,7 @@ def muller(funcao, x0, x1, x2, tolerancia, max_iteracoes):
     x2 = complex(x2)
     historico = []
 
+    # Cada volta ajusta uma parábola pelos três últimos pontos e toma a raiz dela mais próxima de x2
     for iteracao in range(1, max_iteracoes + 1):
         # Valores da função nos três pontos atuais
         f0 = funcao(x0)
@@ -100,6 +101,7 @@ def muller(funcao, x0, x1, x2, tolerancia, max_iteracoes):
 
         historico.append((iteracao, x0, x1, x2, x3, f3, erro))
 
+        # Critério de parada: o erro relativo aproximado ficou abaixo da tolerância
         if erro < tolerancia:
             return x3, historico, True
 

@@ -63,6 +63,7 @@ def main():
     # Figura 2: convergência dos dois métodos
     # ------------------------------------------------------------------
     plt.figure(figsize=(7, 4.5))
+    # Uma curva de convergência por método: o erro de cada iteração em escala log
     for nome, historico, marcador in [("Newton-Raphson", historico_newton, "o"),
                                       ("Secante", historico_secante, "s")]:
         iteracoes = [registro[0] for registro in historico]
@@ -81,5 +82,6 @@ def main():
     print("Figuras salvas em outputs/: curva_f_T.png e convergencia_newton_secante.png")
 
 
+# Roda main() só quando o arquivo é executado diretamente (não quando é importado)
 if __name__ == "__main__":
     main()

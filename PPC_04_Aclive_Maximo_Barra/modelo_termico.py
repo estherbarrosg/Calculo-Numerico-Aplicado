@@ -41,6 +41,7 @@ def verificar_dados():
     Interrompe o programa com ValueError se algum dado do problema for inválido. O raise
     dá uma mensagem clara em vez de deixar o erro aparecer só mais adiante.
     """
+    # Todas as grandezas físicas precisam ser positivas
     for nome, valor in (("comprimento_barra", comprimento_barra),
                         ("condutividade_termica", condutividade_termica),
                         ("area_secao", area_secao),
@@ -48,8 +49,10 @@ def verificar_dados():
                         ("coeficiente_conveccao", coeficiente_conveccao),
                         ("escala_temperatura", escala_temperatura),
                         ("escala_potencia", escala_potencia)):
+        # Grandeza nula ou negativa não tem sentido físico
         if valor <= 0:
             raise ValueError(f"O parâmetro '{nome}' deve ser positivo.")
+    # A barra precisa de pelo menos dois volumes
     if numero_de_volumes < 2 or int(numero_de_volumes) != numero_de_volumes:
         raise ValueError("O número de volumes deve ser um inteiro >= 2.")
 
@@ -92,6 +95,7 @@ def resolver(sistema, lado_direito):
 
 def calcular_temperaturas(sistema, potencias):
     """Resolve A T = Q + C T_inf 1 e devolve as temperaturas T_i [graus C]."""
+    # O vetor de potências precisa ter uma componente por volume
     if len(potencias) != numero_de_volumes:
         raise ValueError(f"O vetor de potências precisa ter {numero_de_volumes} componentes.")
     lado_direito = [q + condutancia_convectiva * temperatura_ambiente for q in potencias]

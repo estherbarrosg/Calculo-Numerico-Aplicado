@@ -6,6 +6,10 @@
 
 Uma pequena esfera de raio $`a`$ e massa específica $`\rho_s`$ cai a partir do repouso em um fluido de viscosidade $`\eta`$ e densidade $`\rho_f`$, sob gravidade. A velocidade da esfera cresce até uma **velocidade terminal**, quando o peso aparente (peso menos empuxo) se equilibra com o arrasto.
 
+![Esquema da esfera em queda em um fluido viscoso](docs/esquema_esfera.png)
+
+*Figura 1: esfera em queda a partir do repouso em um fluido viscoso. O arrasto de Stokes e a correção de Oseen se opõem ao peso aparente, e a velocidade cresce até a velocidade terminal (à direita, o comportamento qualitativo).*
+
 O programa integra a equação de movimento, já **adimensionalizada**, com o **método de Runge-Kutta de quarta ordem (RK4)** escrito do zero, sem nenhuma biblioteca de integração. Ele faz as cinco análises pedidas no enunciado:
 
 1. Compara o RK4 com a solução analítica de Stokes ($`Re \to 0`$) para vários números de Stokes;
@@ -128,7 +132,8 @@ PPC_01_Sedimentacao_Esfera_RK4/
 ├── metodo_runge_kutta.py      RK4 genérico (um passo e integração com passo fixo)
 ├── graficos.py                Gera as figuras de outputs/ (usa matplotlib)
 ├── docs/
-│   └── APC1_Esther_Barros_Gomes.pdf   APC1: adimensionalização e planejamento (PDF)
+│   ├── APC1_Esther_Barros_Gomes.pdf   APC1: adimensionalização e planejamento (PDF)
+│   └── esquema_esfera.png             Esquema do problema (Figura 1 deste README)
 └── outputs/
     ├── resultados.txt         Relatório completo gerado pelo main.py
     ├── dados_velocidade.txt   v*(t*) em colunas, para vários Re_s (St = 1)
@@ -308,6 +313,6 @@ O termo de Oseen é um arrasto extra que cresce com $`v^2`$, então:
 
 ## 12. Bibliografia específica
 
+- CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. 5. ed. São Paulo: McGraw-Hill, 2008. (Métodos de Runge-Kutta e estabilidade.)
 - SOBRAL, Y. D.; OLIVEIRA, T. F.; CUNHA, F. R. On the unsteady forces during the motion of a sedimenting particle. *Powder Technology*, v. 178, p. 129-141, 2007. (Contexto da força de Basset; sedimentação de partícula.)
-- CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. 5. ed. McGraw-Hill, 2008. (Métodos de Runge-Kutta e estabilidade.)
-- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade e Programa para Casa #1*. Cálculo Numérico Aplicado (ENM0227), 2026.
+- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade e Programa para Casa #1*. Brasília: UnB, 2026. Material da disciplina Cálculo Numérico Aplicado (ENM0227).

@@ -345,7 +345,7 @@ Ingênua e pivoteamento fazem 65 mult/div + 50 soma/sub = 115 operações. O piv
 
 ## 12. Bibliografia específica
 
-- CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. McGraw-Hill. (Capítulos sobre sistemas de equações algébricas lineares: eliminação de Gauss, pivoteamento e condicionamento.)
-- TREFETHEN, Lloyd N.; BAU, David. *Numerical Linear Algebra*. SIAM, 1997. (Condicionamento, eliminação gaussiana, pivoteamento e estabilidade.)
-- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade Prática de Programação: Eliminação Gaussiana Ingênua em uma Rede de Reatores de Mistura*. Cálculo Numérico Aplicado (ENM0227), 2026.
-- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade Prática de Programação: Condicionamento e Pivoteamento Parcial em uma Estrutura de Barras*. Cálculo Numérico Aplicado (ENM0227), 2026.
+- CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. 5. ed. São Paulo: McGraw-Hill, 2008. (Capítulos sobre sistemas de equações algébricas lineares: eliminação de Gauss, pivoteamento e condicionamento.)
+- TREFETHEN, Lloyd N.; BAU III, David. *Numerical linear algebra*. Philadelphia: SIAM, 1997. (Condicionamento, eliminação gaussiana, pivoteamento e estabilidade.)
+- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade Prática de Programação: Condicionamento e Pivoteamento Parcial em uma Estrutura de Barras*. Brasília: UnB, 2026. Material da disciplina Cálculo Numérico Aplicado (ENM0227).
+- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade Prática de Programação: Eliminação Gaussiana Ingênua em uma Rede de Reatores de Mistura*. Brasília: UnB, 2026. Material da disciplina Cálculo Numérico Aplicado (ENM0227).

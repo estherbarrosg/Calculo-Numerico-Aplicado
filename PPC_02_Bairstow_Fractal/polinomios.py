@@ -22,7 +22,9 @@ Funções para uso externo:
 def multiplicar_polinomios(polinomio_a, polinomio_b):
     """Produto de dois polinômios (convolução dos coeficientes)."""
     produto = [0.0] * (len(polinomio_a) + len(polinomio_b) - 1)
+    # Produto de polinômios: cada termo de A multiplica cada termo de B
     for i, coeficiente_a in enumerate(polinomio_a):
+        # e o resultado se acumula no coeficiente do grau i + j
         for j, coeficiente_b in enumerate(polinomio_b):
             produto[i + j] += coeficiente_a * coeficiente_b
     return produto
@@ -51,8 +53,10 @@ def polinomio_a_partir_das_raizes(raizes, tolerancia_imaginaria=1e-12):
     programa é interrompido com ValueError.
     """
     polinomio = [complex(1.0, 0.0)]
+    # Multiplica por (x - raiz) para cada raiz
     for raiz in raizes:
         polinomio = multiplicar_polinomios(polinomio, [1.0, -raiz])
+    # Raízes complexas sem o par conjugado dariam coeficientes complexos: recusa
     if max(abs(coeficiente.imag) for coeficiente in polinomio) > tolerancia_imaginaria:
         raise ValueError("As raízes complexas não formam pares conjugados.")
     return [coeficiente.real for coeficiente in polinomio]
@@ -64,6 +68,7 @@ def avaliar_polinomio(coeficientes, x):
     Aceita x complexo.
     """
     valor = 0.0
+    # Método de Horner: avalia o polinômio do coeficiente de maior grau para o de menor
     for coeficiente in coeficientes:
         valor = valor * x + coeficiente
     return valor

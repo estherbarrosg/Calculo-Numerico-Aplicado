@@ -54,10 +54,12 @@ def divisao_sintetica_quadratica(coeficientes, r, s):
     c = [0.0] * grau
     b[0] = coeficientes[0]
     b[1] = coeficientes[1] + r * b[0]
+    # Primeira divisão sintética: os b_k (quociente e resto da divisão por x^2 - r x - s)
     for k in range(2, grau + 1):
         b[k] = coeficientes[k] + r * b[k - 1] + s * b[k - 2]
     c[0] = b[0]
     c[1] = b[1] + r * c[0]
+    # Segunda divisão sintética: os c_k, que dão as derivadas parciais usadas no Newton
     for k in range(2, grau):
         c[k] = b[k] + r * c[k - 1] + s * c[k - 2]
     return b, c
@@ -98,12 +100,14 @@ def encontrar_fator_quadratico(coeficientes, r0, s0, tolerancia, max_iteracoes):
     grau = len(coeficientes) - 1
     r, s = r0, s0
     historico = []
+    # Cada volta corrige (r, s) por Newton até o resto (b1, b0) se anular
     for iteracao in range(1, max_iteracoes + 1):
         b, c = divisao_sintetica_quadratica(coeficientes, r, s)
         resto_b0, resto_b1 = b[grau], b[grau - 1]
         derivada_c1, derivada_c2, derivada_c3 = c[grau - 1], c[grau - 2], c[grau - 3]
 
         determinante = derivada_c1 * derivada_c3 - derivada_c2 ** 2
+        # Determinante nulo: o sistema de Newton é singular e não dá para corrigir (r, s)
         if determinante == 0.0:
             return r, s, None, iteracao - 1, False, historico   # sistema singular: Newton não segue
 
@@ -113,9 +117,11 @@ def encontrar_fator_quadratico(coeficientes, r0, s0, tolerancia, max_iteracoes):
         s += delta_s
         historico.append((iteracao, r, s, delta_r, delta_s))
 
+        # r ou s viraram infinito ou NaN: o método divergiu
         if not (math.isfinite(r) and math.isfinite(s)):
             return r, s, None, iteracao, False, historico        # divergiu (overflow)
 
+        # Critério de parada: as correções relativas de r e s ficaram abaixo da tolerância
         if abs(delta_r) <= tolerancia * max(1.0, abs(r)) and abs(delta_s) <= tolerancia * max(1.0, abs(s)):
             b_final, _ = divisao_sintetica_quadratica(coeficientes, r, s)
             return r, s, b_final[:grau - 1], iteracao, True, historico
@@ -145,9 +151,11 @@ def bairstow(coeficientes, r0, s0, tolerancia, max_iteracoes):
     polinomio_atual = list(coeficientes)
     r, s = r0, s0
 
+    # Enquanto o grau for 3 ou mais, extrai um fator quadrático e divide o polinômio por ele
     while len(polinomio_atual) - 1 >= 3:
         r, s, quociente, iteracoes, convergiu, _ = encontrar_fator_quadratico(
             polinomio_atual, r, s, tolerancia, max_iteracoes)
+        # Se um fator não converge, devolve só as raízes já obtidas
         if not convergiu:
             return raizes, fatores, False
         raizes += raizes_do_fator(r, s)
@@ -155,11 +163,13 @@ def bairstow(coeficientes, r0, s0, tolerancia, max_iteracoes):
         polinomio_atual = quociente
 
     grau_restante = len(polinomio_atual) - 1
+    # Sobrou grau 2: o próprio quociente é o último fator quadrático
     if grau_restante == 2:
         r = -polinomio_atual[1] / polinomio_atual[0]
         s = -polinomio_atual[2] / polinomio_atual[0]
         raizes += raizes_do_fator(r, s)
         fatores.append((r, s, 0))
+    # Sobrou grau 1: a última raiz é real e sai direto da equação linear
     elif grau_restante == 1:
         raizes.append(complex(-polinomio_atual[1] / polinomio_atual[0], 0.0))
     return raizes, fatores, True

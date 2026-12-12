@@ -61,6 +61,7 @@ def figura_validacao(pasta_de_saida):
     """Perfis numéricos (pontos) sobre os exatos (linhas) e erro máximo ao longo do tempo."""
     posicoes, tempos, historico, autovalores, erros_por_passo = calcular_validacao_sem_geracao()
     figura, (ax_perfis, ax_erro) = plt.subplots(1, 2, figsize=(12, 4.8))
+    # Um perfil numérico e o exato por instante escolhido
     for cor, instante in zip(CORES, instantes_validacao):
         i = indice_do_tempo(instante, passo_de_tempo)
         exata = temperatura_exata(posicoes, tempos[i], temperatura_inicial_validacao, autovalores)
@@ -85,6 +86,7 @@ def figura_perfis(posicoes, tempos, historico, pasta_de_saida):
     """Perfis em vários instantes (esquerda) e evolução do centro e da superfície (direita)."""
     estacionaria = temperatura_estacionaria(posicoes, geracao_interna)
     figura, (ax_perfis, ax_tempo) = plt.subplots(1, 2, figsize=(12.5, 4.8))
+    # Um perfil de temperatura por instante escolhido
     for cor, instante in zip(CORES, instantes_perfis):
         i = indice_do_tempo(instante, passo_de_tempo)
         ax_perfis.plot(em_mm(posicoes), historico[i], "o-", color=cor, linewidth=ESPESSURA_LINHA,
@@ -165,6 +167,7 @@ def animacao(posicoes, tempos, historico, pasta_de_saida):
     indice_10_s = indice_do_tempo(10.0, passo_de_tempo)
     quadros = list(range(0, indice_10_s, passo_de_exibicao_gif))
     quadros += list(range(indice_10_s, len(tempos), 10 * passo_de_exibicao_gif))
+    # Garante que o último instante da simulação também vire quadro da animação
     if quadros[-1] != len(tempos) - 1:
         quadros.append(len(tempos) - 1)
 
@@ -205,5 +208,6 @@ def main():
     animacao(posicoes, tempos, historico, pasta_de_saida)
 
 
+# Roda main() só quando o arquivo é executado diretamente (não quando é importado)
 if __name__ == "__main__":
     main()

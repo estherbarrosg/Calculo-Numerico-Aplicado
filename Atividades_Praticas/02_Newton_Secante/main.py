@@ -60,6 +60,7 @@ def validar_com_tabela():
               "-" * 59]
     maior_diferenca = 0.0
 
+    # Compara o resíduo calculado com o da tabela do enunciado, temperatura por temperatura
     for temperatura, residuo_enunciado in zip(temperaturas_tabela, residuos_tabela):
         residuo_calculado = funcao_balanco(temperatura)
         diferenca = abs(residuo_calculado - residuo_enunciado)
@@ -87,6 +88,7 @@ def formatar_tabela_iteracoes(historico):
                  f"{'Erro (K)':>12}")
     linhas = [cabecalho, "-" * len(cabecalho)]
 
+    # Uma linha da tabela por iteração registrada no histórico
     for k, temperatura_atual, f_atual, erro in historico:
         linhas.append(f"{k:3d} | {temperatura_atual:13.6f} | {f_atual:15.6e} | {erro:12.6e}")
 
@@ -110,6 +112,7 @@ def montar_secao_metodo(titulo, temperatura, historico, convergiu):
     linhas.extend(formatar_tabela_iteracoes(historico))
     linhas.append("")
 
+    # Convergiu: separa a perda de calor da temperatura final em convecção e radiação
     if convergiu:
         calor_convectivo = perda_convectiva(temperatura)
         calor_radiativo = perda_radiativa(temperatura)

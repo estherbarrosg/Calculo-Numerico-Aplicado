@@ -106,6 +106,7 @@ def teste_q_zero(sistema):
     erro_maximo = max(abs(t - temperatura_ambiente) for t in temperaturas)
     linhas = linha_de_titulo("TESTE OBRIGATÓRIO: Q = 0")
     linhas.append(f"max |T_i - T_inf| = {erro_maximo:.3e} K")
+    # Sem aquecimento, toda a barra deve ficar na temperatura ambiente
     if erro_maximo < tolerancia_teste_q_zero:
         linhas.append("OK: sem aquecimento a barra fica na temperatura ambiente.")
     else:
@@ -119,6 +120,7 @@ def verificar_gradiente(sistema):
     _, _, gradiente_analitico = avaliar(sistema, potencias, peso_base)
 
     gradiente_numerico = []
+    # Gradiente numérico por diferença central, uma potência de cada vez
     for i in range(numero_de_volumes):
         potencias_mais = potencias[:]
         potencias_menos = potencias[:]
@@ -133,6 +135,7 @@ def verificar_gradiente(sistema):
                              f"lambda = {peso_base:g}, eps = {epsilon_diferencas_finitas:g} W)")
     linhas.append(f"{'componente':>10} | {'dif. finitas':>16} | {'analítico':>16} | {'erro relativo':>13}")
     linhas.append("-" * 66)
+    # Compara o gradiente numérico com o analítico nas componentes escolhidas
     for i in componentes_exibidas:
         linhas.append(f"{i + 1:>10} | {gradiente_numerico[i]:>+16.10e} | {gradiente_analitico[i]:>+16.10e} | "
                       f"{erros_relativos[i]:>13.2e}")
@@ -179,6 +182,7 @@ def analise_acoplamento(sistema):
                   f"({1.0 / parametro_da_aleta / largura_volume:.1f} volumes)")
     linhas.append(f"{'volume':>7} | {'x [m]':>7} | {'T - T_inf [K]':>14} | {'relativo ao aquecido':>20}")
     linhas.append("-" * 58)
+    # Aquecimento de cada volume quando só um aquecedor está ligado (mostra o acoplamento)
     for i in volumes_exibidos_no_acoplamento:
         linhas.append(f"{i + 1:>7} | {posicoes_dos_centros[i]:>7.4f} | {aquecimento[i]:>14.5f} | "
                       f"{aquecimento[i] / aquecimento_no_aquecedor:>20.4f}")
@@ -193,6 +197,7 @@ def resolver_todos_os_pesos(sistema):
 def relatar_caso_base(resultado):
     """Resultados pedidos no item 10 (caso lambda base)."""
     linhas = linha_de_titulo(f"CASO BASE (lambda = {resultado['peso_lambda']:g})")
+    # Convergiu: informa as iterações; senão, avisa que parou pelo limite
     if resultado["convergiu"]:
         linhas.append(f"Convergiu em {resultado['iteracoes']} iterações.")
     else:
@@ -201,6 +206,7 @@ def relatar_caso_base(resultado):
                f"J(Q*)          = {resultado['j_final']:.8f}",
                f"||grad J(Q*)|| = {resultado['norma_gradiente']:.3e}",
                "Q* [W] e T [C], i = 1..N:"]
+    # Potência e temperatura de cada volume no caso base
     for i in range(numero_de_volumes):
         linhas.append(f"  Q[{i + 1:>2}] = {resultado['potencias'][i]:>+9.6f}   "
                       f"T[{i + 1:>2}] = {resultado['temperaturas'][i]:>7.3f}   "
@@ -218,6 +224,7 @@ def tabela_de_convergencia(resultados):
     linhas = linha_de_titulo("INVESTIGAÇÃO DO PESO DA PENALIZAÇÃO (item 11) - convergência")
     linhas.append(f"{'lambda':>7} | {'iterações':>9} | {'convergiu':>9} | {'J(Q*)':>10} | {'||grad J||':>10} | {'kappa(H)':>9}")
     linhas.append("-" * 70)
+    # Uma linha da tabela por valor de lambda
     for r in resultados:
         linhas.append(f"{r['peso_lambda']:>7g} | {r['iteracoes']:>9} | {str(r['convergiu']):>9} | "
                       f"{r['j_final']:>10.6f} | {r['norma_gradiente']:>10.2e} | "
@@ -231,6 +238,7 @@ def tabela_fisica(resultados):
     linhas.append(f"{'lambda':>7} | {'E_T [K]':>8} | {'||Q||_2 [W]':>11} | {'min Q [W]':>9} | {'Q<0':>4} | "
                   f"{'T_max [C]':>9} | {'J_T':>9} | {'J_Q':>9} | {'assimetria Q':>12}")
     linhas.append("-" * 101)
+    # Separa J em termo de temperatura e termo de potência, para cada lambda
     for r in resultados:
         peso = r["peso_lambda"]
         termo_de_potencia = 0.5 * peso * r["norma_potencias"] ** 2 / escala_potencia ** 2
@@ -253,17 +261,21 @@ def verificar_otimalidade(sistema, resultados):
                              f"{amplitude_das_perturbacoes:g} W por componente")
     linhas.append(f"{'lambda':>7} | {'menor J(Q*+d) - J(Q*)':>22} | {'perturbações que diminuem J':>28}")
     linhas.append("-" * 64)
+    # Confere o mínimo de cada lambda com perturbações aleatórias em torno de Q*
     for r in resultados:
         peso = r["peso_lambda"]
         j_otimo = funcao_objetivo(calcular_temperaturas(sistema, r["potencias"]), r["potencias"], peso)
         menor_aumento = None
         que_diminuem = 0
+        # Perturba todas as potências ao mesmo tempo e recalcula J
         for _ in range(numero_de_perturbacoes):
             perturbadas = [q + gerador.uniform(-amplitude_das_perturbacoes, amplitude_das_perturbacoes)
                            for q in r["potencias"]]
             variacao = funcao_objetivo(calcular_temperaturas(sistema, perturbadas), perturbadas, peso) - j_otimo
+            # Uma perturbação que diminui J indicaria que Q* não é mínimo
             if variacao <= 0.0:
                 que_diminuem += 1
+            # Guarda o menor aumento de J observado
             if menor_aumento is None or variacao < menor_aumento:
                 menor_aumento = variacao
         linhas.append(f"{peso:>7g} | {menor_aumento:>22.3e} | {que_diminuem:>28}")
@@ -273,12 +285,15 @@ def verificar_otimalidade(sistema, resultados):
 def salvar_solucoes(resultados, caminho):
     """Tabela x, T_d e (T, Q) de cada lambda, em colunas, para reuso em outras ferramentas."""
     cabecalho = f"{'i':>3} {'x [m]':>9} {'T_d [C]':>9}"
+    # Cabeçalho com uma coluna de T e uma de Q para cada lambda
     for r in resultados:
         cabecalho += f" {'T(l=' + format(r['peso_lambda'], 'g') + ') [C]':>14} {'Q(l=' + format(r['peso_lambda'], 'g') + ') [W]':>14}"
     with open(caminho, "w", encoding="utf-8") as arquivo:
         arquivo.write(cabecalho + "\n")
+        # Uma linha do arquivo por volume da barra
         for i in range(numero_de_volumes):
             linha = f"{i + 1:>3} {posicoes_dos_centros[i]:>9.4f} {temperatura_desejada[i]:>9.4f}"
+            # com a temperatura e a potência de cada lambda
             for r in resultados:
                 linha += f" {r['temperaturas'][i]:>14.6f} {r['potencias'][i]:>+14.6f}"
             arquivo.write(linha + "\n")
@@ -311,5 +326,6 @@ def main():
     salvar_solucoes(resultados, os.path.join(pasta_de_saida, "solucoes_por_lambda.txt"))
 
 
+# Roda main() só quando o arquivo é executado diretamente (não quando é importado)
 if __name__ == "__main__":
     main()

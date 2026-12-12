@@ -70,6 +70,7 @@ def integrar_rk4(funcao, valor_inicial, tempo_inicial, tempo_final, passo):
     até um tempo final diferente do pedido sem avisar.
     """
     numero_de_passos = round((tempo_final - tempo_inicial) / passo)
+    # O passo precisa dividir o intervalo em um número inteiro de passos
     if numero_de_passos < 1 or abs(numero_de_passos * passo - (tempo_final - tempo_inicial)) > 1e-9:
         raise ValueError(
             f"O passo h = {passo} não divide o intervalo [{tempo_inicial}, {tempo_final}] "
@@ -78,6 +79,7 @@ def integrar_rk4(funcao, valor_inicial, tempo_inicial, tempo_final, passo):
     lista_tempos = [tempo_inicial]
     lista_valores = [valor_inicial]
     valor_atual = valor_inicial
+    # Avança um passo de RK4 por volta, guardando cada ponto da trajetória
     for i in range(numero_de_passos):
         tempo_atual = tempo_inicial + i * passo
         valor_atual = passo_rk4(funcao, tempo_atual, valor_atual, passo)

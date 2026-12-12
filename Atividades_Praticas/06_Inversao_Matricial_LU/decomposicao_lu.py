@@ -62,14 +62,18 @@ def decomposicao_lu(matriz, tolerancia_pivo):
     maior_elemento = max(abs(valor) for linha in matriz for valor in linha)
     limite_pivo = tolerancia_pivo * maior_elemento
 
+    # Eliminação de Gauss coluna a coluna: U recebe a matriz triangular e L guarda os multiplicadores
     for k in range(n - 1):
+        # Pivô nulo (ou desprezível na escala da matriz): sem troca de linhas, a decomposição falha
         if abs(U[k][k]) <= limite_pivo:
             return None, None
 
+        # Zera a coluna k em cada linha abaixo do pivô
         for i in range(k + 1, n):
             fator = U[i][k] / U[k][k]
             L[i][k] = fator                            # multiplicador guardado em L
 
+            # Atualiza o restante da linha i: U[i][j] <- U[i][j] - fator * U[k][j]
             for j in range(k + 1, n):
                 U[i][j] = U[i][j] - fator * U[k][j]
 
@@ -95,8 +99,10 @@ def substituicao_progressiva(L, vetor):
     """
     n = len(vetor)
     y = [0.0] * n
+    # Substituição progressiva: de cima para baixo, porque L é triangular inferior
     for i in range(n):
         soma = vetor[i]
+        # Subtrai os termos das incógnitas já conhecidas (à esquerda da diagonal)
         for j in range(i):
             soma = soma - L[i][j] * y[j]
         y[i] = soma / L[i][i]
@@ -117,8 +123,10 @@ def substituicao_regressiva(U, vetor):
     n = len(vetor)
     x = [0.0] * n
     x[n - 1] = vetor[n - 1] / U[n - 1][n - 1]
+    # Substituição regressiva: de baixo para cima, porque U é triangular superior
     for i in range(n - 2, -1, -1):
         soma = vetor[i]
+        # Subtrai os termos das incógnitas já conhecidas (à direita da diagonal)
         for j in range(i + 1, n):
             soma = soma - U[i][j] * x[j]
         x[i] = soma / U[i][i]
@@ -142,11 +150,13 @@ def inversa_por_lu(matriz, tolerancia_pivo):
     """
     n = len(matriz)
     L, U = decomposicao_lu(matriz, tolerancia_pivo)
+    # Decomposição falhou (pivô nulo): não há inversa para devolver
     if L is None:
         return None, None, None
 
     inversa = [[0.0 for _ in range(n)] for _ in range(n)]
 
+    # Cada coluna da inversa é a solução de A x = e_j, reaproveitando a mesma L e U
     for coluna in range(n):
         # Coluna j da identidade: 1 na posição j e 0 nas demais
         e = [0.0] * n
@@ -174,8 +184,11 @@ def produto_matrizes(A, B):
     """
     n = len(A)
     resultado = [[0.0 for _ in range(n)] for _ in range(n)]
+    # Produto matricial: o elemento (i, j) é a linha i de A vezes a coluna j de B
     for i in range(n):
+        # percorre as colunas j da linha i
         for j in range(n):
+            # soma A[i][k] * B[k][j] ao longo de k
             for k in range(n):
                 resultado[i][j] += A[i][k] * B[k][j]
     return resultado
@@ -194,7 +207,9 @@ def produto_matriz_vetor(matriz, vetor):
     """
     n = len(vetor)
     resultado = [0.0] * n
+    # Para cada linha da matriz,
     for i in range(n):
+        # soma os produtos dos elementos da linha pelos elementos do vetor
         for j in range(n):
             resultado[i] += matriz[i][j] * vetor[j]
     return resultado

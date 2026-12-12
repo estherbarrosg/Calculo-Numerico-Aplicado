@@ -45,12 +45,15 @@ def varrer_plano(coeficientes, limite_r, limite_s, resolucao, tolerancia, max_it
 
     mapa_iteracoes = []
     mapa_fatores = []
+    # Cada linha da imagem corresponde a um valor de s0
     for s0 in valores_s:
         linha_iteracoes = []
         linha_fatores = []
+        # e cada coluna a um valor de r0: roda Bairstow a partir desse chute
         for r0 in valores_r:
             r, s, _, iteracoes, convergiu, _ = encontrar_fator_quadratico(
                 coeficientes, r0, s0, tolerancia, max_iteracoes)
+            # Convergiu: guarda o número de iterações e o fator (r, s) obtido; senão, marca como não convergido
             if convergiu:
                 linha_iteracoes.append(iteracoes)
                 linha_fatores.append((r, s))
@@ -77,12 +80,17 @@ def classificar_fatores(mapa_fatores, fatores_referencia, distancia_maxima):
         está na lista); k se convergiu para fatores_referencia[k - 1].
     """
     mapa_classes = []
+    # Percorre a imagem linha a linha
     for linha in mapa_fatores:
         linha_classes = []
+        # e ponto a ponto, decidindo para qual fator o chute convergiu
         for fator in linha:
             classe = 0
+            # Ponto sem convergência fica com a classe 0
             if fator is not None:
+                # Compara o fator obtido com cada fator de referência
                 for indice, (r_ref, s_ref) in enumerate(fatores_referencia):
+                    # Fator dentro da distância máxima: o ponto recebe a cor desse fator
                     if abs(fator[0] - r_ref) <= distancia_maxima and abs(fator[1] - s_ref) <= distancia_maxima:
                         classe = indice + 1
                         break
@@ -103,13 +111,17 @@ def estatisticas_do_mapa(mapa_iteracoes, max_iteracoes):
     """
     iteracoes_convergidas = []
     total_de_pontos = 0
+    # Percorre todos os pontos do mapa
     for linha in mapa_iteracoes:
+        # contando o total
         for valor in linha:
             total_de_pontos += 1
+            # e guardando o número de iterações dos que convergiram
             if valor <= max_iteracoes:
                 iteracoes_convergidas.append(valor)
     iteracoes_convergidas.sort()
     quantidade = len(iteracoes_convergidas)
+    # Nenhum ponto convergiu: não há estatística para calcular
     if quantidade == 0:
         return 0.0, float("nan"), float("nan"), 0
     mediana = iteracoes_convergidas[quantidade // 2] if quantidade % 2 == 1 else \

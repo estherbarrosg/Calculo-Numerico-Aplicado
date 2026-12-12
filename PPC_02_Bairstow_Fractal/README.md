@@ -26,6 +26,10 @@ Sistema físico estudado (APC2), com $`N = 2`$ graus de liberdade:
 
 ### 2.1 Do sistema físico ao polinômio
 
+![Esquema do sistema massa-mola-amortecedor de dois graus de liberdade](docs/esquema_massa_mola.png)
+
+*Figura 1: sistema massa-mola-amortecedor de dois graus de liberdade (as matrizes $`M`$, $`C`$ e $`K`$ abaixo) e o polinômio característico cujas raízes o método de Bairstow calcula.*
+
 Para $`M\ddot{x} + C\dot{x} + Kx = 0`$, a solução $`x(t) = \varphi e^{\lambda t}`$ leva a $`(\lambda^2 M + \lambda C + K)\varphi = 0`$. Uma solução não nula só existe se
 
 ```math
@@ -131,7 +135,8 @@ PPC_02_Bairstow_Fractal/
 ├── fractal_bairstow.py       Varredura do plano (r0, s0), classificação e estatísticas
 ├── graficos.py               Gera as figuras de outputs/ (usa matplotlib)
 ├── docs/
-│   └── APC2_Esther_Barros_Gomes.pdf   APC2: formulação do polinômio característico (PDF)
+│   ├── APC2_Esther_Barros_Gomes.pdf   APC2: formulação do polinômio característico (PDF)
+│   └── esquema_massa_mola.png         Esquema do problema (Figura 1 deste README)
 └── outputs/
     ├── resultados.txt        Relatório completo gerado pelo main.py
     ├── fractal_apc2.png      Fractal do polinômio da APC2 (iterações), (r0, s0) em [-3, 3]^2
@@ -383,6 +388,6 @@ O módulo `fractal_bairstow.py` percorre uma malha $`200 \times 200`$ e, em cada
 
 ## 12. Bibliografia específica
 
-- CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. 5. ed. McGraw-Hill, 2008. (Raízes de polinômios e método de Bairstow.)
-- GONTIJO, Rafael G. *Notas de aula do curso de Cálculo Numérico Aplicado*. Universidade de Brasília, 2026. (Seção sobre o método de Bairstow e os fractais de Bairstow.)
-- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade e Programa para Casa #2*. Cálculo Numérico Aplicado (ENM0227), 2026.
+- CHAPRA, Steven C.; CANALE, Raymond P. *Métodos numéricos para engenharia*. 5. ed. São Paulo: McGraw-Hill, 2008. (Raízes de polinômios e método de Bairstow.)
+- GONTIJO, Rafael Gabler. *Notas de aula do curso de Cálculo Numérico Aplicado*. Brasília: Universidade de Brasília, 2026. (Seção sobre o método de Bairstow e os fractais de Bairstow.)
+- UNIVERSIDADE DE BRASÍLIA. Departamento de Engenharia Mecânica. *Atividade e Programa para Casa #2*. Brasília: UnB, 2026. Material da disciplina Cálculo Numérico Aplicado (ENM0227).

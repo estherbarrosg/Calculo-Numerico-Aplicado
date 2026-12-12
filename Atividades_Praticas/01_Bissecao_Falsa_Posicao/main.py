@@ -49,6 +49,7 @@ def formatar_tabela_iteracoes(historico):
                  f"{'f(Hr)':>12} | {'Erro (%)':>10}")
     linhas = [cabecalho, "-" * len(cabecalho)]
 
+    # Uma linha da tabela por iteração registrada no histórico
     for k, h_inferior, h_superior, h_r, f_h_r, erro in historico:
         # Na primeira iteração não existe erro, então escrevemos "---"
         if erro is None:
@@ -79,6 +80,7 @@ def montar_secao_metodo(titulo, profundidade, velocidade, historico, convergiu):
     """
     linhas = [titulo.upper(), ""]
 
+    # Sem raiz garantida no intervalo, o método nem começa: registra o erro e encerra a seção
     if profundidade is None:
         # Intervalo sem mudança de sinal: o método não pode ser aplicado
         linhas.append("ERRO: f(Hl)*f(Hu) >= 0. Não há garantia de raiz neste "
@@ -88,6 +90,7 @@ def montar_secao_metodo(titulo, profundidade, velocidade, historico, convergiu):
     linhas.extend(formatar_tabela_iteracoes(historico))
     linhas.append("")
 
+    # Convergiu: reporta a raiz e o número de iterações; senão, avisa que parou pelo limite
     if convergiu:
         linhas.append(f"Raiz encontrada: profundidade H = {profundidade:.6f} m")
         linhas.append(f"Total de iterações: {len(historico)}")
@@ -129,6 +132,7 @@ def main():
     # Resultados dos métodos que convergiram, para a comparação final
     resultados = []
 
+    # Aplica os dois métodos ao mesmo problema, com o mesmo intervalo e a mesma tolerância
     for nome, metodo in metodos:
         profundidade, historico, convergiu = metodo(
             funcao_objetivo,
@@ -143,6 +147,7 @@ def main():
                                              historico, convergiu))
         relatorio.append("")
 
+        # Só entra na comparação final o método que convergiu
         if convergiu:
             resultados.append((nome, profundidade, len(historico), velocidade))
 
@@ -152,6 +157,7 @@ def main():
         relatorio.append("")
         relatorio.append(f"{'Método':<25} | {'Iterações':>9} | {'H (m)':>10} | {'U (m/s)':>9}")
         relatorio.append("-" * 61)
+        # Uma linha da tabela comparativa por método
         for nome, profundidade, n_iteracoes, velocidade in resultados:
             relatorio.append(f"{nome:<25} | {n_iteracoes:9d} | "
                              f"{profundidade:10.6f} | {velocidade:9.6f}")

@@ -72,6 +72,7 @@ janela_ampla_s = (-30.0, 10.0)
 
 def formatar_raiz(raiz, tolerancia_parte_imaginaria=1e-9):
     """Texto de uma raiz: só a parte real se a imaginária for desprezível."""
+    # Parte imaginária desprezível: mostra a raiz como número real
     if abs(raiz.imag) <= tolerancia_parte_imaginaria:
         return f"{raiz.real:+.6f}"
     sinal = "+" if raiz.imag >= 0 else "-"
@@ -85,6 +86,7 @@ def erro_maximo_das_raizes(raizes_calculadas, raizes_exatas):
     """
     disponiveis = list(raizes_calculadas)
     maior_erro = 0.0
+    # Para cada raiz exata, procura a raiz calculada mais próxima e mede a diferença
     for raiz_exata in raizes_exatas:
         melhor = min(disponiveis, key=lambda candidata: abs(candidata - raiz_exata))
         maior_erro = max(maior_erro, abs(melhor - raiz_exata))
@@ -119,6 +121,7 @@ def analise_validacao():
               "=" * 78,
               f"{'polinômio':<32} | {'convergiu':>9} | {'fatores':>7} | {'erro máx nas raízes':>20}",
               "-" * 78]
+    # Testa Bairstow em polinômios de grau 1 a 7 com raízes conhecidas
     for nome, raizes_exatas in polinomios_de_teste:
         coeficientes = polinomio_a_partir_das_raizes(raizes_exatas)
         raizes, fatores, convergiu = bairstow(coeficientes, *chute_padrao, tolerancia, max_iteracoes)
@@ -130,6 +133,7 @@ def analise_validacao():
     linhas += ["", "Polinômio de 7a ordem do enunciado, construído multiplicando os monômios (x - raiz):",
                f"  coeficientes (ordem decrescente) = {coeficientes_7}",
                "  fatores x^2 - r x - s extraídos, na ordem (r, s, iterações) e as raízes que cada um dá:"]
+    # Mostra cada fator quadrático do polinômio de 7a ordem e as raízes dele
     for r, s, iteracoes in fatores_7:
         linhas.append(f"    ({r:.6f}, {s:.6f}, {iteracoes} it.)  ->  " +
                       ", ".join(formatar_raiz(raiz) for raiz in ordenar_raizes(raizes_do_fator(r, s))))
@@ -147,6 +151,7 @@ def analise_convergencia():
     r_final, s_final, _, _, _, historico = encontrar_fator_quadratico(
         coeficientes_apc2, *chute_historico, tolerancia, max_iteracoes)
     erros = [max(abs(r - r_final), abs(s - s_final)) for _, r, s, _, _ in historico]
+    # Uma linha por iteração, com o erro e o número de dígitos corretos
     for indice, (iteracao, r, s, _, _) in enumerate(historico):
         # Na convergência quadrática o erro é elevado ao quadrado a cada iteração,
         # então o número de dígitos corretos, -log10(e_k), dobra. Erros abaixo de
@@ -157,10 +162,12 @@ def analise_convergencia():
     linhas += ["", "Primeiro fator para diferentes aproximações iniciais:",
                f"{'(r0, s0)':>14} | {'iterações':>9} | {'(r, s) encontrado':>26} | {'raízes do fator':<38} | todas as raízes?",
                "-" * 105]
+    # Testa vários chutes iniciais no polinômio da APC2
     for r0, s0 in chutes_convergencia:
         r, s, _, iteracoes, convergiu, _ = encontrar_fator_quadratico(
             coeficientes_apc2, r0, s0, tolerancia, max_iteracoes)
         _, fatores_totais, todas = bairstow(coeficientes_apc2, r0, s0, tolerancia, max_iteracoes)
+        # Convergiu: mostra as raízes do fator; senão, registra a falha
         if convergiu:
             texto_das_raizes = ", ".join(formatar_raiz(x) for x in ordenar_raizes(raizes_do_fator(r, s)))
             linhas.append(f"{str((r0, s0)):>14} | {iteracoes:>9} | {f'({r:.5f}, {s:.5f})':>26} | "
@@ -177,6 +184,7 @@ def analise_sistema_fisico():
     raizes = ordenar_raizes(raizes)
     soma = sum(raizes)
     produto = 1.0
+    # Produto de todas as raízes, para conferir com a relação de Vieta
     for raiz in raizes:
         produto *= raiz
     grau = len(coeficientes_apc2) - 1
@@ -185,6 +193,7 @@ def analise_sistema_fisico():
               f"ITENS 4 e 5 - Autovalores do sistema da APC2, (r0, s0) = {chute_padrao}", "=" * 78,
               f"Convergiu: {'sim' if convergiu else 'NÃO'}; iterações por fator: {[f[2] for f in fatores]}",
               f"{'n':>3} {'lambda':>28} | {'|P(lambda)|':>12}", "-" * 46]
+    # Mostra cada raiz e o resíduo |P(lambda)|, que deve ser praticamente zero
     for indice, raiz in enumerate(raizes, start=1):
         linhas.append(f"{indice:>3} {formatar_raiz(raiz):>28} | {abs(avaliar_polinomio(coeficientes_apc2, raiz)):>12.2e}")
     linhas += ["",
@@ -197,6 +206,7 @@ def analise_sistema_fisico():
                "-" * 105]
     # cada par conjugado aparece uma vez: usa-se o autovalor com beta > 0
     pares = [raiz for raiz in raizes if raiz.imag > 0.0]
+    # Interpretação física de cada modo: amortecimento, frequência, período e forma modal
     for numero_do_modo, raiz in enumerate(sorted(pares, key=lambda x: abs(x)), start=1):
         modulo = abs(raiz)
         razao = razao_modal(raiz, massa, amortecimento, rigidez)
@@ -206,6 +216,7 @@ def analise_sistema_fisico():
                       f"{math.degrees(math.atan2(razao.imag, razao.real)):>12.2f}")
     linhas.append("  zeta = -alpha/|lambda| é a razão de amortecimento; |lambda| é a frequência natural não amortecida.")
     linhas += ["", "Cada par conjugado é um fator x^2 - r x - s com r = 2 alpha e s = -|lambda|^2 (relações de Vieta):"]
+    # Fator quadrático (r, s) correspondente a cada par conjugado
     for numero_do_modo, raiz in enumerate(sorted(pares, key=lambda x: abs(x)), start=1):
         linhas.append(f"  modo {numero_do_modo}: r = 2 alpha = {2.0 * raiz.real:.6f},  s = -|lambda|^2 = {-abs(raiz) ** 2:.6f}")
     return linhas
@@ -217,12 +228,15 @@ def analise_robustez_7a_ordem():
     passo = (limite_plano[1] - limite_plano[0]) / (resolucao_grade_7a_ordem - 1)
     total = 0
     recuperados = 0
+    # Varre uma malha de chutes (r0, s0): linhas i variam s0
     for i in range(resolucao_grade_7a_ordem):
+        # e colunas j variam r0
         for j in range(resolucao_grade_7a_ordem):
             r0 = limite_plano[0] + j * passo
             s0 = limite_plano[0] + i * passo
             total += 1
             raizes, _, convergiu = bairstow(coeficientes_7, r0, s0, tolerancia, max_iteracoes)
+            # Conta o chute como recuperado se todas as raízes conferem com as exatas
             if convergiu and erro_maximo_das_raizes(raizes, raizes_validacao_7a_ordem) <= tolerancia_raiz_7a_ordem:
                 recuperados += 1
     return ["", f"Robustez no polinômio de 7a ordem: malha {resolucao_grade_7a_ordem} x {resolucao_grade_7a_ordem} de (r0, s0) em "
@@ -263,10 +277,12 @@ def analise_fractal(mapa_apc2, mapa_7a_ordem, mapa_ampla):
               f"{resolucao_fractal} x {resolucao_fractal} pontos", "=" * 78,
               f"(tol = {tolerancia_fractal:g}, máximo de {max_iteracoes_fractal} iterações; mede-se só o primeiro fator)",
               f"{'polinômio':<22} | {'convergiram':>11} | {'média it.':>9} | {'mediana':>7} | {'máximo':>6}", "-" * 66]
+    # Estatísticas de convergência de cada mapa do fractal
     for nome, mapa in [("APC2 (grau 4)", mapa_apc2), ("7a ordem (enunciado)", mapa_7a_ordem)]:
         fracao, media, mediana, maximo = estatisticas_do_mapa(mapa[2], max_iteracoes_fractal)
         linhas.append(f"{nome:<22} | {100.0 * fracao:>10.2f}% | {media:>9.2f} | {mediana:>7.1f} | {maximo:>6}")
 
+    # Lista os fatores que aparecem em cada janela do plano (r0, s0)
     for titulo, mapa in [(f"APC2, janela do enunciado [{limite_plano[0]:g}, {limite_plano[1]:g}]^2", mapa_apc2),
                          (f"APC2, janela ampla r0 em [{janela_ampla_r[0]:g}, {janela_ampla_r[1]:g}], "
                           f"s0 em [{janela_ampla_s[0]:g}, {janela_ampla_s[1]:g}]", mapa_ampla)]:
@@ -275,6 +291,7 @@ def analise_fractal(mapa_apc2, mapa_7a_ordem, mapa_ampla):
         fracao, media, mediana, maximo = estatisticas_do_mapa(mapa[2], max_iteracoes_fractal)
         linhas += ["", f"{titulo}: média {media:.2f} it., máximo {maximo} it.",
                    "  para qual fator quadrático cada aproximação inicial converge:"]
+        # Raízes associadas a cada fator de referência
         for k, (r_ref, s_ref) in enumerate(referencia, start=1):
             raizes_do_par = ", ".join(formatar_raiz(x) for x in ordenar_raizes(raizes_do_fator(r_ref, s_ref)))
             linhas.append(f"    fator {k}: (r, s) = ({r_ref:.5f}, {s_ref:.5f}), raízes {raizes_do_par}: "
@@ -303,5 +320,6 @@ def main():
         arquivo.write(texto + "\n")
 
 
+# Roda main() só quando o arquivo é executado diretamente (não quando é importado)
 if __name__ == "__main__":
     main()

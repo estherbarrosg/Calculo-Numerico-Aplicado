@@ -99,6 +99,7 @@ def main():
     plt.figure(figsize=(7, 4.5))
     todos_os_chutes = [(chute_inicial_ramo1, chute_inicial_ramo2)] + chutes_alternativos
 
+    # Roda Newton a partir de cada chute inicial para comparar as trajetórias no plano (Q1, Q2)
     for chute_ramo1, chute_ramo2 in todos_os_chutes:
         _, _, historico, _ = newton_raphson_sistema_2x2(
             funcoes_sistema, jacobiana_sistema, chute_ramo1, chute_ramo2,
@@ -121,5 +122,6 @@ def main():
     print("Figuras salvas em outputs/: plano_vazoes.png e convergencia_sistema.png")
 
 
+# Roda main() só quando o arquivo é executado diretamente (não quando é importado)
 if __name__ == "__main__":
     main()

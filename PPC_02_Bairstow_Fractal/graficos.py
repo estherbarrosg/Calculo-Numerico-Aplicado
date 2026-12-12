@@ -81,6 +81,7 @@ def figura_fatores(mapa, pasta_de_saida):
     ax.imshow(classes, origin="lower", cmap=mapa_de_cores, vmin=0, vmax=2, interpolation="nearest",
               extent=[valores_r[0], valores_r[-1], valores_s[0], valores_s[-1]], aspect="auto")
     rotulos = []
+    # Marca cada fator de referência no plano e cria a legenda com a cor dele
     for k, (r_ref, s_ref) in enumerate(referencia):
         ax.plot(r_ref, s_ref, "o", color="white", markeredgecolor="black", markersize=9, markeredgewidth=1.5)
         rotulos.append(Patch(color=CORES[k], label=f"fator {k + 1}: $(r, s)$ = ({r_ref:.3f}, {s_ref:.3f})"))
@@ -95,11 +96,13 @@ def figura_fatores(mapa, pasta_de_saida):
 def figura_convergencia(pasta_de_saida):
     """Erro e_k = max(|r_k - r*|, |s_k - s*|) por iteração, em escala logarítmica."""
     figura, ax = plt.subplots(figsize=(7.5, 4.8))
+    # Uma curva de convergência por chute inicial
     for cor, (r0, s0) in zip(CORES, chutes_historico):
         r_final, s_final, _, _, _, historico = encontrar_fator_quadratico(
             coeficientes_apc2, r0, s0, tolerancia, max_iteracoes)
         iteracoes = []
         erros = []
+        # Erro de cada iteração em relação ao fator final
         for iteracao, r, s, _, _ in historico:
             erro = max(abs(r - r_final), abs(s - s_final))
             if erro > 0.0:   # erro exatamente nulo não aparece em escala log
@@ -124,7 +127,9 @@ def figura_autovalores(pasta_de_saida):
     ax.text(0.5, 0.0, "instável\n(Re λ > 0)", ha="center", va="center", color="#8a1c1d")
     ax.axhline(0.0, color="gray", linewidth=0.8)
     modos = sorted([raiz for raiz in raizes if raiz.imag > 0.0], key=abs)
+    # Um marcador por modo de vibração
     for numero, (cor, raiz) in enumerate(zip(CORES, modos), start=1):
+        # nas duas raízes do par conjugado (parte imaginária positiva e negativa)
         for sinal in (1, -1):
             ax.plot(raiz.real, sinal * raiz.imag, "o", color=cor, markersize=10,
                     label=f"modo {numero}" if sinal == 1 else None)
@@ -155,5 +160,6 @@ def main():
     figura_autovalores(pasta_de_saida)
 
 
+# Roda main() só quando o arquivo é executado diretamente (não quando é importado)
 if __name__ == "__main__":
     main()
